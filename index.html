@@ -1,2698 +1,1203 @@
-
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#153950">
-<title>化學鍵與物質結構｜15題診斷測驗</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【展氏新解】實用電池（下）：四大電池比較、鋰離子電池與燃料電池</title>
+  <meta name="description" content="高三化學選修：乾電池、鉛蓄電池、鋰離子電池與燃料電池電壓與充放電比較、非水電解質 LiClO₄ 鋰離子嵌層機制、氫氧質子交換膜燃料電池（E°=1.23V 但實際<1V）、直接甲醇燃料電池與共價鍵氧化數判斷法。">
+  <meta property="og:title" content="【展氏新解】實用電池（下）：四大電池比較、鋰離子電池與燃料電池">
+  <meta property="og:description" content="① 四大電池電壓與充放電對照 · ② 鋰離子電池非水電解質與搖椅機制 · ③ 氫氧燃料電池 E°=1.23V 與實際壓降 · ④ 甲醇燃料電池與共價鍵氧化數">
+  <style>
+    :root {
+      --bg-board: #142c1f;
+      --board-frame: #3d2314;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #67e8f9;
+      --chalk-orange: #fdba74;
+      --chalk-green: #86efac;
+      --chalk-red: #f87171;
+      --chalk-pink: #f472b6;
+      --chalk-purple: #c084fc;
+      --highlight-bg: rgba(253, 224, 71, 0.18);
+      --section-box-bg: rgba(0, 0, 0, 0.22);
+      --reaction-bg: rgba(0, 0, 0, 0.35);
+      --diagram-bg: rgba(8, 22, 15, 0.72);
+      --table-th-bg: rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --gold-glow: 0 0 8px rgba(253, 224, 71, 0.55);
 
-<style>
-:root{
-  --navy:#153950;
-  --teal:#087e78;
-  --bg:#f1f5f7;
-  --ink:#203c49;
-  --muted:#637984;
-  --line:#dbe5e9;
-  --green:#08754d;
-  --red:#c62828;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  color:var(--ink);
-  background:var(--bg);
-  font-family:system-ui,"Noto Sans TC",
-    "Microsoft JhengHei",sans-serif;
-  line-height:1.65;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-.hidden{display:none!important}
-header{
-  text-align:center;
-  background:linear-gradient(115deg,#153950,#0d7777);
-  color:white;
-  padding:19px 12px 30px;
-}
-header h1{
-  font-size:clamp(23px,4vw,32px);
-  margin:0 0 4px;
-}
-header p{
-  margin:0;
-  color:#d5efed;
-  font-size:14px;
-}
-main{
-  max-width:1080px;
-  margin:-15px auto 35px;
-  padding:0 14px;
-}
-.card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:20px;
-  margin-bottom:15px;
-  box-shadow:0 5px 20px #1539500e;
-}
-h2{font-size:23px;margin:0 0 12px}
-h3{font-size:18px}
-.small{font-size:12px;color:var(--muted)}
-.btn{
-  border:1px solid var(--line);
-  background:white;
-  color:var(--ink);
-  border-radius:10px;
-  padding:10px 15px;
-  min-height:44px;
-  font-weight:700;
-}
-.primary{
-  background:var(--teal);
-  border-color:var(--teal);
-  color:white;
-}
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  border-top:1px solid var(--line);
-  padding-top:16px;
-  margin-top:18px;
-}
-.notice{
-  background:#e5f3ef;
-  padding:12px 14px;
-  border-radius:10px;
-  margin-bottom:14px;
-}
-.notice.warn{
-  background:#fff1d9;
-  color:#805313;
-}
-.notice.error{
-  background:#ffe9e9;
-  color:#a63b3b;
-}
-input[type=text],
-input[type=password],
-select{
-  width:100%;
-  min-height:43px;
-  border:1px solid #bbccd3;
-  padding:10px;
-  border-radius:9px;
-  background:white;
-  color:var(--ink);
-}
-label.field{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  font-weight:650;
-  font-size:14px;
-}
+      --ext-card-bg: #131a2e;
+      --ext-card-border: #3b4261;
+      --ext-title: #c084fc;
+      --ext-badge-bg: rgba(192, 132, 252, 0.18);
+      --ext-badge-border: #a855f7;
+      --ext-inner-box: rgba(0, 0, 0, 0.3);
+    }
 
-/* 首頁 */
-.roles{
-  max-width:760px;
-  margin:10px auto;
-  text-align:center;
-}
-.roles h2{font-size:23px}
-.rolegrid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:15px;
-}
-.role{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:5px;
-  min-height:140px;
-  background:#f7fbfc;
-  color:var(--navy);
-  border:2px solid var(--line);
-  border-radius:14px;
-  padding:20px 8px;
-}
-.role:hover{border-color:var(--teal)}
-.role .emoji{font-size:35px}
-.role strong{font-size:21px}
-.role span:last-child{font-size:13px}
-.modebar{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:white;
-  border-radius:12px;
-  padding:10px;
-  margin-bottom:14px;
-}
-#teacherLoginPanel{
-  max-width:550px;
-  margin:0 auto;
-}
+    body.theme-paper {
+      --bg-board: #ffffff;
+      --board-frame: #94a3b8;
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --chalk-yellow: #92400e;
+      --chalk-cyan: #0284c7;
+      --chalk-orange: #c2410c;
+      --chalk-green: #15803d;
+      --chalk-red: #b91c1c;
+      --chalk-pink: #be185d;
+      --chalk-purple: #7e22ce;
+      --highlight-bg: #fef3c7;
+      --section-box-bg: #f1f5f9;
+      --reaction-bg: #e2e8f0;
+      --diagram-bg: #f1f5f9;
+      --table-th-bg: #e2e8f0;
+      --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --gold-glow: none;
 
-/* 學生測驗 */
-.studentFields{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.layout{
-  display:grid;
-  grid-template-columns:215px minmax(0,1fr);
-  gap:15px;
-  align-items:start;
-}
-.sidebar{position:sticky;top:10px}
-.progress{
-  height:9px;
-  background:#e2ecef;
-  border-radius:20px;
-  overflow:hidden;
-  margin:11px 0;
-}
-.progress div{
-  height:100%;
-  width:0;
-  background:var(--teal);
-}
-.numbergrid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-}
-.num{
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:white;
-  padding:7px 0;
-}
-.num.done{background:#d9f4e9}
-.num.active{background:var(--navy);color:white}
-.tag{
-  display:inline-block;
-  padding:3px 10px;
-  border-radius:20px;
-  background:#e9f6f2;
-  color:var(--teal);
-  font-size:12px;
-  margin-right:5px;
-}
-.stem{
-  white-space:pre-wrap;
-  font-size:17px;
-  margin:16px 0 20px;
-}
-.option{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  border:1.5px solid var(--line);
-  border-radius:10px;
-  padding:13px;
-  margin:9px 0;
-  cursor:pointer;
-}
-.option.checked{
-  background:#eaf8f3;
-  border-color:var(--teal);
-}
-.option input{
-  margin-top:7px;
-  accent-color:var(--teal);
-}
-.option span{flex:1}
-.bigscore{
-  font-size:39px;
-  font-weight:800;
-  color:var(--teal);
-}
-.metrics{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  margin:15px 0;
-}
-.metric{
-  background:#f1f6f7;
-  border-radius:10px;
-  padding:12px 6px;
-  text-align:center;
-}
-.metric strong{
-  display:block;
-  font-size:24px;
-}
-.skill{margin:15px 0}
-.track{
-  height:10px;
-  background:#e3edef;
-  border-radius:10px;
-  overflow:hidden;
-}
-.track div{
-  height:100%;
-  background:var(--teal);
-}
-.review{
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:14px;
-  margin:12px 0;
-}
-.review h3{margin:0}
-.correct{color:var(--green);font-weight:750}
-.wrong{color:var(--red);font-weight:750}
-.explain{
-  background:#eff8f6;
-  border-left:4px solid var(--teal);
-  padding:10px;
-  margin-top:10px;
-}
-.review details{margin-top:10px}
+      --ext-card-bg: #f5f3ff;
+      --ext-card-border: #c7d2fe;
+      --ext-title: #4338ca;
+      --ext-badge-bg: #ede9fe;
+      --ext-badge-border: #6366f1;
+      --ext-inner-box: #ffffff;
+    }
 
-/* 教師後台 */
-.teacherHeading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.teacherCards{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  margin-bottom:18px;
-}
-.teacherCard{
-  background:#f1f6f7;
-  border-radius:12px;
-  text-align:center;
-  padding:15px 6px;
-}
-.teacherCard strong{
-  display:block;
-  font-size:29px;
-  color:var(--navy);
-}
-.teacherCard span{font-size:13px}
-.filtergrid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-}
-.filtergrid label{
-  font-size:13px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.teacherTabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:14px 0;
-}
-.teacherTabs .active{
-  background:var(--teal);
-  color:white;
-}
-.tablewrap{
-  overflow:auto;
-  max-height:490px;
-}
-table{
-  width:100%;
-  min-width:640px;
-  border-collapse:collapse;
-  font-size:13px;
-}
-th,td{
-  padding:9px;
-  text-align:left;
-  border-bottom:1px solid var(--line);
-  vertical-align:top;
-}
-th{
-  background:#f2f7f7;
-  position:sticky;
-  top:0;
-}
-.detail{
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px;
-  margin:10px 0;
-}
-.detail summary{
-  cursor:pointer;
-  font-weight:700;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
 
-/* 長條圖 */
-.chartControls{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:14px;
-}
-.chartControls label{
-  display:flex;
-  flex:1;
-  flex-direction:column;
-  gap:5px;
-  min-width:145px;
-  font-size:13px;
-}
-.chartNote{
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:12px;
-}
-.chartRow{
-  display:grid;
-  grid-template-columns:minmax(120px,175px) minmax(0,1fr) 82px;
-  gap:10px;
-  align-items:center;
-  border-bottom:1px solid #edf1f2;
-  padding:11px 0;
-}
-.chartLabel{
-  display:flex;
-  align-items:flex-start;
-  flex-direction:column;
-  gap:4px;
-}
-.qButton{
-  background:#0b8c80;
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:5px 9px;
-  font-size:13px;
-  font-weight:800;
-}
-.qButton.open{background:#15556d}
-.ability{
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.4;
-}
-.chartTrack{
-  background:#e8eef0;
-  border-radius:7px;
-  height:17px;
-  overflow:hidden;
-}
-.chartFill{
-  height:100%;
-  background:#118f82;
-  border-radius:7px;
-}
-.chartValue{
-  text-align:right;
-  font-size:13px;
-  font-weight:700;
-}
+    body {
+      background-color: #08100c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      padding: 8px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-wrap: pretty;
+    }
 
-/* 每題下方展開區 */
-.questionDetail{
-  grid-column:1/-1;
-  background:#fbfdfc;
-  border:1px solid #b8ddd2;
-  border-radius:14px;
-  padding:16px;
-  margin:4px 0 8px;
-}
-.qdTop{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:10px;
-}
-.qdTop h3{
-  color:var(--navy);
-  margin:0 0 6px;
-  font-size:20px;
-}
-.qdClose{
-  width:42px;
-  height:42px;
-  flex:0 0 auto;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:11px;
-  font-size:26px;
-}
-.qdStem{
-  font-size:16px;
-  white-space:pre-wrap;
-  margin:18px 0;
-  line-height:1.8;
-}
-.qdOption{
-  border:1.5px solid #e0e7e9;
-  border-radius:12px;
-  padding:12px 14px;
-  margin:9px 0;
-  background:white;
-  font-size:15px;
-  line-height:1.7;
-}
-.qdOption.isCorrect{
-  background:#eaf8ee;
-  border-color:#71c89b;
-  color:#087344;
-  font-weight:700;
-}
-.qdOption.isWrong{
-  background:#fff0f0;
-  border-color:#e35b5b;
-  color:#c62828;
-  font-weight:700;
-}
-.qdTag{
-  display:inline-block;
-  font-size:11px;
-  font-weight:800;
-  border-radius:20px;
-  padding:2px 8px;
-  margin-top:5px;
-}
-.qdTag.green{
-  background:#d6f1e0;
-  color:#087344;
-}
-.qdTag.red{
-  background:#ffdede;
-  color:#bd2626;
-}
-.qdAnswer{
-  margin:12px 0;
-  padding:9px 12px;
-  border-radius:9px;
-  background:#f1f6f7;
-  line-height:1.7;
-  font-size:14px;
-}
-.qdExplain{
-  background:#eff8f6;
-  border-left:4px solid var(--teal);
-  padding:12px;
-  border-radius:7px;
-  margin-top:15px;
-  font-size:14px;
-  line-height:1.8;
-}
-.qdWarning{
-  color:#8a651b;
-  background:#fff5db;
-  padding:9px 12px;
-  border-radius:9px;
-  margin:12px 0;
-  font-size:13px;
-}
-.answerWrong{
-  color:var(--red);
-  font-weight:800;
-}
-.answerRight{
-  color:var(--green);
-  font-weight:800;
-}
-.answerMissing{
-  color:#aa6617;
-  font-weight:750;
-}
+    body.theme-paper { background-color: #e2e8f0; }
 
-/* 手機 */
-@media(max-width:760px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{position:static}
-  .numbergrid{grid-template-columns:repeat(8,1fr)}
-  .studentFields{grid-template-columns:1fr}
-  .filtergrid{grid-template-columns:1fr 1fr}
-  .role{min-height:125px;padding:13px 6px}
-  .role .emoji{font-size:29px}
-  .role strong{font-size:18px}
-  .roles{padding:15px}
-  .roles h2{font-size:21px}
-}
-@media(max-width:550px){
-  .card{padding:15px}
-  .filtergrid{grid-template-columns:1fr}
-  .chartRow{
-    grid-template-columns:107px minmax(0,1fr) 67px;
-    gap:7px;
-  }
-  .chartValue{font-size:11px}
-  .ability{font-size:10px}
-  .qdTop h3{font-size:17px}
-  .questionDetail{padding:13px}
-  .qdOption{font-size:14px}
-  .teacherHeading{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-}
-@media print{
-  header,.sidebar,.modebar,.actions,footer{
-    display:none!important;
-  }
-  main{margin:0}
-  .review{break-inside:avoid}
-}
-footer{
-  text-align:center;
-  font-size:12px;
-  color:var(--muted);
-  padding:15px;
-}
-</style>
+    .chem-nowrap { white-space: nowrap; }
+    .gold-val {
+      color: var(--chalk-yellow);
+      font-weight: 900;
+      text-shadow: var(--gold-glow);
+      white-space: nowrap;
+    }
+
+    .chalk-u {
+      display: inline-block;
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 2px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .board-tag-box {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-paper .toolbar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar-title { font-weight: 700; font-size: 0.88rem; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: var(--bg-board);
+      border: 8px solid var(--board-frame);
+      border-radius: 14px;
+      box-shadow: var(--box-shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) { .board-container { border-width: 5px; padding: 8px; } }
+
+    .board-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-header h1 {
+      font-size: clamp(1.18rem, 3.1vw, 1.58rem);
+      letter-spacing: 1.5px;
+      color: var(--chalk-yellow);
+      font-weight: 900;
+    }
+
+    .badge-pill {
+      font-size: 0.76rem;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--chalk-yellow);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* 4 欄大黑板架構 */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1280px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .board-grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      border-bottom: 2px solid rgba(253, 224, 71, 0.45);
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .section-box {
+      background: var(--section-box-bg);
+      border-left: 3px solid var(--chalk-yellow);
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      line-height: 1.58;
+    }
+
+    .sub-head {
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+      letter-spacing: 0.3px;
+    }
+    body.theme-paper .sub-head { color: #1e293b; }
+
+    .reaction-box {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.74rem;
+      line-height: 1.58;
+      letter-spacing: -0.2px;
+    }
+
+    .eq-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .eq-single-line {
+      display: block;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: clamp(0.64rem, 2.3vw, 0.72rem);
+      letter-spacing: -0.25px;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      margin-top: 2px;
+    }
+
+    .cell-notation {
+      background: rgba(103, 232, 249, 0.08);
+      border: 1px solid var(--chalk-cyan);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.74rem;
+      line-height: 1.58;
+    }
+
+    .mnemonic-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.72rem;
+    }
+    .mnemonic-pill {
+      background: rgba(253, 224, 71, 0.08);
+      border: 1px dashed var(--chalk-yellow);
+      border-radius: 6px;
+      padding: 5px 6px;
+      text-align: center;
+      line-height: 1.42;
+    }
+    body.theme-paper .mnemonic-pill { background: #fffbeb; }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    .note-pill-list {
+      text-align: left;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* 獨立圖檔嵌入容器 */
+    .diagram-slot {
+      width: 100%;
+      background-color: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 6px 4px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .diagram-caption {
+      font-size: 0.71rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+      padding: 0 4px;
+    }
+
+    /* 比較大表（欄位一） */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--card-border);
+      padding: 7px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .compare-table th {
+      background: var(--table-th-bg);
+      color: var(--chalk-yellow);
+      font-weight: 900;
+      font-size: 0.76rem;
+    }
+    .compare-table td.name-cell {
+      text-align: left;
+      padding-left: 7px;
+      line-height: 1.4;
+    }
+    .compare-sub {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版（2x2 格＋全寬 E 區） */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .ext-span-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 900px) {
+      .ext-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 迷你表格 */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      margin-top: 2px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--card-border);
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .mini-table th {
+      background: var(--table-th-bg);
+      color: var(--chalk-yellow);
+      font-weight: 800;
+    }
+
+    /* 挖空模式樣式 */
+    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze {
+      background: #475569 !important;
+      color: transparent !important;
+      text-shadow: none !important;
+      border-radius: 4px;
+      padding: 0 4px;
+      margin: 0 1px;
+      cursor: pointer !important;
+      user-select: none;
+      border: 1px dashed var(--chalk-yellow) !important;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 1.5em;
+      text-align: center;
+    }
+    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode .cloze.revealed {
+      background: var(--highlight-bg) !important;
+      color: inherit !important;
+      border: 1.5px solid var(--chalk-green) !important;
+      cursor: pointer !important;
+    }
+
+    /* 測驗 Modal */
+    .quiz-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 16px 8px;
+    }
+    .quiz-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .quiz-card-container {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 860px; color: #f8fafc; padding: 16px; margin: auto;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    body.theme-paper .quiz-card-container { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #475569; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .quiz-stats-bar {
+      display: flex; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+    }
+    body.theme-paper .quiz-stats-bar { background: #f1f5f9; }
+    .question-block {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid #334155; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .option-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 12px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid #475569; color: inherit; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    body.theme-paper .opt-btn { background: #ffffff; border-color: #cbd5e1; }
+    .opt-btn.correct { background: #14532d !important; border-color: #22c55e !important; color: #86efac !important; font-weight: bold; }
+    body.theme-paper .opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+    .opt-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fca5a5 !important; font-weight: bold; }
+    body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+    .expl-box {
+      margin-top: 4px; padding: 8px; background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+    }
+    body.theme-paper .expl-box { background: #f1f5f9; }
+    .expl-box.show { display: block; }
+
+    .footer {
+      text-align: center; padding: 14px 0 6px 0; border-top: 1px dashed var(--card-border);
+      font-size: 0.8rem; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .footer-copyright { font-weight: 800; color: var(--chalk-yellow); letter-spacing: 1px; }
+
+    @media print {
+      .toolbar, .quiz-modal { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .board-container { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+      @page { size: A4 landscape; margin: 4mm; }
+    }
+  </style>
 </head>
-
 <body>
-<header>
-  <h1>化學鍵與物質結構</h1>
-  <p>學測化學補強｜15 題診斷｜每題 2 分｜滿分 30 分</p>
-</header>
 
-<main>
-
-<section id="roles" class="card roles">
-  <h2>請選擇您的身分</h2>
-  <p class="small">學生直接作答，教師輸入專用密碼。</p>
-  <div class="rolegrid">
-    <button class="role" id="studentRole">
-      <span class="emoji">🎓</span>
-      <strong>我是學生</strong>
-      <span>開始 15 題化學測驗</span>
-    </button>
-    <button class="role" id="teacherRole">
-      <span class="emoji">📊</span>
-      <strong>我是教師</strong>
-      <span>登入教師錯題分析</span>
-    </button>
-  </div>
-</section>
-
-<div id="modebar" class="modebar hidden">
-  <button class="btn" id="back">← 返回身分選擇</button>
-  <strong id="modeLabel"></strong>
-</div>
-
-<section id="teacherLoginPanel" class="card hidden">
-  <h2>教師身分驗證</h2>
-  <p class="small">
-    密碼交由 Google Apps Script 驗證。
-  </p>
-  <label class="field">
-    教師密碼
-    <input id="teacherPassword"
-      type="password"
-      maxlength="128"
-      placeholder="請輸入教師密碼">
-  </label>
-  <div class="actions">
-    <button class="btn primary" id="loginBtn">
-      登入教師後台
-    </button>
-  </div>
-  <div id="loginMsg" class="notice warn hidden"></div>
-</section>
-
-<div id="studentApp" class="hidden">
-  <section class="card studentFields">
-    <label class="field">班級
-      <input id="className" type="text"
-        maxlength="20" placeholder="例如 301">
-    </label>
-    <label class="field">座號
-      <input id="seat" type="text"
-        maxlength="8" placeholder="例如 08">
-    </label>
-    <label class="field">學生姓名
-      <input id="studentName" type="text"
-        maxlength="40" placeholder="請輸入姓名">
-    </label>
-  </section>
-
-  <div class="notice" id="studentNotice">
-    題目已內嵌，可以直接開始作答。
-  </div>
-
-  <div class="layout">
-    <aside class="card sidebar">
-      <strong>作答進度</strong>
-      <span id="progressText">0 / 15</span>
-      <div class="progress">
-        <div id="progressFill"></div>
-      </div>
-      <div class="numbergrid" id="numbergrid"></div>
-      <p class="small">綠色代表已作答，可直接點題號。</p>
-    </aside>
-
-    <section class="card" id="quizPanel">
-      <span class="tag" id="skill"></span>
-      <span class="tag" id="qtype"></span>
-      <h2 id="questionTitle"></h2>
-      <div class="stem" id="questionStem"></div>
-      <div id="options"></div>
-      <div class="actions">
-        <button class="btn" id="prev">上一題</button>
-        <button class="btn" id="clear">清除此題</button>
-        <button class="btn primary" id="next">下一題</button>
-        <button class="btn primary" id="submit">
-          交卷並記錄成績
-        </button>
-      </div>
-    </section>
-
-    <section class="card hidden" id="resultPanel">
-      <h2>化學概念診斷報告</h2>
-      <div id="saveStatus" class="notice warn"></div>
-      <p id="studentLabel"></p>
-      <div class="bigscore" id="totalScore"></div>
-      <div class="metrics" id="metrics"></div>
-      <h3>五大概念分析</h3>
-      <div id="skillStats"></div>
-      <div class="notice" id="advice"></div>
-      <div class="actions">
-        <button id="retry" class="btn primary">
-          再確認／重送成績
-        </button>
-        <button id="download" class="btn">
-          下載錯題 CSV
-        </button>
-        <button id="print" class="btn">列印</button>
-        <button id="restart" class="btn">重新作答</button>
-      </div>
-      <h3>逐題解析</h3>
-      <div id="reviews"></div>
-    </section>
-  </div>
-</div>
-
-<div id="teacherApp" class="hidden">
-
-  <section class="card">
-    <div class="teacherHeading">
-      <h2>教師錯題分析後台</h2>
-      <button class="btn" id="logout">登出</button>
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-title-wrap">
+      <span class="brand-tag">展氏新解</span>
+      <span class="toolbar-title">實用電池：四大電池比較、鋰離子電池與燃料電池（氫氧／甲醇）</span>
     </div>
-    <div id="teacherStatus" class="notice">
-      正在讀取成績……
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
+      <button class="btn" onclick="toggleTheme()">🎨 切換黑板/紙本模式</button>
+      <button class="btn" onclick="toggleCloze()">✏️ 課堂挖空複習</button>
+      <button class="btn" onclick="window.print()">🖨️ 列印 A4 講義</button>
     </div>
-  </section>
+  </div>
 
-  <div id="teacherContent" class="hidden">
+  <div class="board-container">
 
-    <section class="card">
-      <div class="teacherCards" id="teacherMetrics"></div>
-
-      <h2>第 1～15 題完全答對率</h2>
-
-      <div class="chartControls">
-        <label>統計範圍
-          <select id="accuracyScope">
-            <option value="all">整體</option>
-            <option value="class">班級</option>
-            <option value="student">個人</option>
-          </select>
-        </label>
-
-        <label id="accuracyClassWrap" class="hidden">
-          選擇班級
-          <select id="accuracyClass"></select>
-        </label>
-
-        <label id="accuracyStudentWrap" class="hidden">
-          選擇學生
-          <select id="accuracyStudent"></select>
-        </label>
+    <!-- 頂部黑板標題 -->
+    <div class="board-header">
+      <div class="main-title-wrap">
+        <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
+        <h1>實用電池：四大電池比較、鋰離子電池與燃料電池</h1>
+        <span class="badge-pill">① 四大電池電壓與充放電對照 · ② 鋰離子電池 LiₓC₆ × Li₍₁₋ₓ₎CoO₂ · ③ 氫氧燃料電池 E°=1.23V 但實際&lt;1V · ④ 甲醇燃料電池與共價鍵氧化數</span>
       </div>
-
-      <p class="chartNote">
-        每題滿分 2 分才算完全答對。
-        每位學生只統計最新一份答卷。
-        點題號可在該題下方展開完整題目。
-      </p>
-
-      <div id="accuracySummary" class="chartNote"></div>
-      <div id="accuracyChart"></div>
-    </section>
-
-    <section class="card">
-      <div class="filtergrid">
-        <label>班級
-          <select id="classFilter">
-            <option value="">全部班級</option>
-          </select>
-        </label>
-        <label>姓名／座號
-          <input id="studentSearch"
-            type="text" placeholder="搜尋學生">
-        </label>
-        <label>題號
-          <select id="questionFilter">
-            <option value="">全部題目</option>
-          </select>
-        </label>
-        <label>得分狀態
-          <select id="scoreFilter">
-            <option value="">全部未全對</option>
-            <option value="zero">零分／未答</option>
-            <option value="partial">部分給分</option>
-          </select>
-        </label>
-      </div>
-      <div class="actions">
-        <button class="btn" id="refresh">重新整理</button>
-        <button class="btn" id="exportTeacher">
-          匯出錯題 CSV
-        </button>
-      </div>
-    </section>
-
-    <div class="teacherTabs">
-      <button class="btn active" id="tabQuestions">
-        各題錯誤率
-      </button>
-      <button class="btn" id="tabStudents">
-        學生成績
-      </button>
-      <button class="btn" id="tabWrong">
-        學生錯題
-      </button>
     </div>
 
-    <section class="card" id="questionSection">
-      <h2>各題未全對率</h2>
-      <div class="tablewrap" id="questionTable"></div>
-    </section>
+    <!-- 四大核心欄位 -->
+    <div class="board-grid">
 
-    <section class="card hidden" id="studentSection">
-      <h2>學生作答成績</h2>
-      <div class="tablewrap" id="studentTable"></div>
-    </section>
+      <!-- 欄位一：電池比較 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>一、電池比較總覽</span>
+          <span style="font-size:0.72rem; opacity:0.85;">電壓 × 是否可充電</span>
+        </div>
 
-    <section class="card hidden" id="wrongSection">
-      <h2>學生錯題明細</h2>
-      <p id="wrongCount"></p>
-      <div id="wrongList"></div>
-    </section>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>電池種類</th>
+              <th>單組電壓</th>
+              <th>是否可充電</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-cyan);">乾電池</b>
+                <span class="compare-sub">NH₄Cl 或 KOH</span>
+              </td>
+              <td><span class="cloze gold-val">1.5 V</span></td>
+              <td style="color:var(--chalk-green); font-weight:800;"><span class="cloze">一次電池</span></td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-orange);">蓄電池（鉛酸）</b>
+                <span class="compare-sub">可串聯 ×3 或 ×6</span>
+              </td>
+              <td><span class="cloze gold-val">2.0 V</span></td>
+              <td style="color:var(--chalk-cyan); font-weight:800;"><span class="cloze">二次電池</span></td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-purple);">鋰離子電池</b>
+                <span class="compare-sub" style="color:var(--chalk-pink);">⚠️ 不是鋰電池！</span>
+              </td>
+              <td><span class="cloze gold-val">3.6 V</span></td>
+              <td style="color:var(--chalk-cyan); font-weight:800;"><span class="cloze">二次電池</span></td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-green);">燃料電池</b>
+                <span class="compare-sub">板書比喻：像內燃機</span>
+              </td>
+              <td><span class="cloze" style="color:var(--chalk-red); font-weight:900;">&lt; 1 V</span></td>
+              <td style="color:var(--chalk-yellow); font-weight:800;"><span class="cloze">補充燃料</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-cyan);">電壓由小排到大（速記梯隊）</div>
+          <div style="font-size:0.75rem; line-height:1.62;">
+            • <b style="color:var(--chalk-green);">燃料電池</b>（實際單組多 &lt; 1 V）＜ <b style="color:var(--chalk-cyan);">乾電池</b>（1.5 V）＜ <b style="color:var(--chalk-orange);">鉛蓄電池</b>（2.0 V／槽）＜ <b style="color:var(--chalk-purple);">鋰離子電池</b>（額定約 3.6 V）。
+          </div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-pink);">
+          <div class="sub-head" style="color:var(--chalk-pink);">展哥兩個必抓觀念陷阱</div>
+          <div style="font-size:0.74rem; line-height:1.62;">
+            • <b>① 鋰離子電池 ≠ 鋰電池</b>：日常手機用的可充電池是<span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">鋰離子電池</span>（不含金屬鋰片），與一次性鈕扣「鋰電池」不同！<br>
+            • <b>② 燃料電池「像內燃機」</b>：本身不把全部反應物封死在殼內，只要像汽車加油一樣持續<b>補充燃料與氧氣</b>就能一直發電！
+          </div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-orange);">
+          <div class="sub-head" style="color:var(--chalk-orange);">鉛蓄電池串聯回顧</div>
+          <div style="font-size:0.74rem; line-height:1.58;">
+            • <b>機車</b>：3 槽串聯 = <b style="color:var(--chalk-yellow);">6 V</b>（2 V × 3）<br>
+            • <b>汽車</b>：6 槽串聯 = <b style="color:var(--chalk-yellow);">12 V</b>（2 V × 6）
+          </div>
+        </div>
+
+        <div class="note-pill">
+          📌 一句話記分類：乾電池一次性、蓄與鋰離子可充電、燃料電池邊補邊發電！
+        </div>
+      </div>
+
+      <!-- 欄位二：鋰離子電池 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、鋰離子電池</span>
+          <span style="font-size:0.72rem; opacity:0.85;">非水電解質 LiClO₄ · 3.6 V</span>
+        </div>
+
+        <div class="cell-notation">
+          <div><b>電解質</b>：<span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">非水電解質</span>（如 <b>LiClO₄</b> 溶於有機溶劑）</div>
+          <div style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">
+            不可用水！因鋰／嵌鋰石墨遇水易反應產 H₂，且水在 &gt;1.23 V 會電解。
+          </div>
+        </div>
+
+        <!-- 獨立圖檔 1：鋰離子電池 -->
+        <div class="diagram-slot">
+          <img src="fig1_li_ion_battery.png" alt="鋰離子電池放電構造示意圖：左側為嵌鋰離子的石墨負極，右側為嵌鋰離子的氧化鈷正極，中間為非水電解質與多孔隔離膜，放電時鋰離子與電子皆由左向右移動">
+          <div class="diagram-caption">圖 1：鋰離子電池放電構造（Li⁺ 與 e⁻ 均由左向右移）</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-cyan);">兩極材料（層狀嵌鋰結構）</div>
+          <div style="font-size:0.75rem; line-height:1.58;">
+            • <b>負極(－)</b>：<span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:900;">LiₓC₆</span>（嵌 Li⁺ 的<b>石墨</b>，六角網狀層）<br>
+            • <b>正極(＋)</b>：<span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:900;">Li₍₁₋ₓ₎CoO₂</span>（嵌 Li⁺ 的<b>氧化鈷</b>，層狀晶格）
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">放電時（正負極半反應與總反應）</div>
+          <div class="eq-scroll">
+            <div><b style="color:var(--chalk-cyan);">負極</b>：<code>LiₓC₆ → xLi⁺ ＋ xe⁻ ＋ C₆</code></div>
+            <div><b style="color:var(--chalk-orange);">正極</b>：<code>xLi⁺ ＋ xe⁻ ＋ Li₍₁₋ₓ₎CoO₂ → LiCoO₂</code></div>
+            <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
+            <div><span class="eq-single-line">總：LiₓC₆ + Li₍₁₋ₓ₎CoO₂ ⇌ C₆ + LiCoO₂</span></div>
+          </div>
+          <div style="font-size:0.69rem; color:var(--text-sub); margin-top:3px; line-height:1.48;">
+            ※ 板書以簡式 <code>LiₓC₆ → Li⁺＋e⁻</code>、石墨簡寫為 <code>C</code>（並常舉例 <b>x ≈ 0.5</b>）；正式計量應保留 <code>x</code> 與 <code>C₆</code>。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🎯 記憶關鍵：放電時 Li⁺ 與 e⁻ 都往正極跑，充電時全部反向退回石墨層（「搖椅電池」）！
+        </div>
+      </div>
+
+      <!-- 欄位三：氫氧燃料電池 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、氫氧燃料電池</span>
+          <span style="font-size:0.72rem; opacity:0.85;">質子交換膜 · Pt 觸媒</span>
+        </div>
+
+        <div class="cell-notation">
+          <div><b>構造</b>：多孔 <b style="color:var(--chalk-cyan);">Pt 電極</b> ＋ 中央 <span class="cloze" style="color:var(--chalk-green); font-weight:900;">質子交換膜</span>（PEM）</div>
+          <div style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">
+            負極通 <b>H₂</b>、正極通 <b>O₂</b>（或空氣），僅 <b>H⁺</b> 可穿膜向右移動！
+          </div>
+        </div>
+
+        <!-- 獨立圖檔 2：氫氧燃料電池 -->
+        <div class="diagram-slot">
+          <img src="fig2_hydrogen_fuel_cell.png" alt="氫氧燃料電池構造示意圖：左側負極通入氫氣，右側正極通入氧氣，兩側皆使用多孔鉑電極，中央為質子交換膜，氫離子穿膜向右移動並於右側排出水">
+          <div class="diagram-caption">圖 2：氫氧燃料電池（PEMFC）構造（產物僅純水，零排碳）</div>
+        </div>
+
+        <!-- 板書趣味記憶口訣 -->
+        <div class="mnemonic-row">
+          <div class="mnemonic-pill">
+            <div style="color:var(--chalk-cyan); font-weight:900;">負極：H₂ → 2H⁺+2e⁻</div>
+            <div style="color:var(--chalk-yellow); font-weight:800;">「氫河入海流」</div>
+          </div>
+          <div class="mnemonic-pill">
+            <div style="color:var(--chalk-orange); font-weight:900;">正極：2H⁺+2e⁻+½O₂ → H₂O</div>
+            <div style="color:var(--chalk-yellow); font-weight:800;">「更上一層樓」</div>
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-green);">
+          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">標準半反應與理論電位（酸性 PEM）</div>
+          <div class="eq-scroll">
+            <div><b style="color:var(--chalk-cyan);">負極</b>：<code>H₂ → 2H⁺ ＋ 2e⁻</code> <span style="color:var(--text-sub);">E° ＝ <b>0 V</b></span></div>
+            <div><b style="color:var(--chalk-orange);">正極</b>：<code>2H⁺ ＋ 2e⁻ ＋ ½O₂ → H₂O</code> <span style="color:var(--text-sub);">E° ＝ <b>1.23 V</b></span></div>
+            <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
+            <div><span class="eq-single-line">總：H₂ ＋ ½O₂ → H₂O (E° ＝ 1.23 V)</span></div>
+          </div>
+          <div style="font-size:0.72rem; color:var(--chalk-red); font-weight:900; margin-top:4px; border-top:1px dashed var(--card-border); padding-top:3px;">
+            ⚠️ 理論 E° ＝ <span class="cloze">1.23 V</span>，但<b>實際輸出 &lt; 1 V</b>（通常約 0.6～0.8 V）！
+          </div>
+        </div>
+
+        <div class="note-pill">
+          ⚡ 展哥必考：題目問「標準電動勢」答 1.23 V，問「實際操作電壓」通常小於 1 V！
+        </div>
+      </div>
+
+      <!-- 欄位四：甲醇燃料電池 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、甲醇燃料電池（DMFC）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">液態燃料 × 氧化數</span>
+        </div>
+
+        <!-- 獨立圖檔 3：甲醇燃料電池 -->
+        <div class="diagram-slot">
+          <img src="fig3_methanol_fuel_cell.png" alt="直接甲醇燃料電池構造示意圖：左側負極通入甲醇並排出二氧化碳，右側正極通入空氣並排出水，中央為質子交換膜，氫離子向右移動">
+          <div class="diagram-caption">圖 3：直接甲醇燃料電池（DMFC）——進甲醇排 CO₂、進空氣排水</div>
+        </div>
+
+        <!-- 獨立圖檔 4：共價鍵氧化數判斷 -->
+        <div class="diagram-slot">
+          <img src="fig4_methanol_ox_state.png" alt="甲醇至二氧化碳共價鍵氧化數判斷圖：利用電負度判斷共價鍵電子偏向，甲醇中碳為負二，二氧化碳中碳為正四，共失去六個電子">
+          <div class="diagram-caption">圖 4：共價鍵氧化數判斷（電負度大 −1、小 +1 ⇒ C：−2 → +4）</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-purple);">
+          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">半反應平衡（C 失 6e⁻，放大正極 3 倍）</div>
+          <div class="eq-scroll">
+            <div><b style="color:var(--chalk-cyan);">負極</b>：<code>CH₃OH＋H₂O → CO₂＋<span class="cloze" style="color:var(--chalk-green);">6H⁺＋6e⁻</span></code></div>
+            <div><b style="color:var(--chalk-orange);">正極</b>：<code>2H⁺＋2e⁻＋½O₂ → H₂O</code> <span style="color:var(--text-sub);">(×3)</span></div>
+            <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
+            <div><span class="eq-single-line">總：CH₃OH＋3/2 O₂ → CO₂＋2H₂O</span></div>
+          </div>
+          <div style="font-size:0.69rem; color:var(--text-sub); margin-top:3px; line-height:1.45;">
+            ※ 兩式相加先得 <code>CH₃OH＋H₂O＋3/2 O₂ → CO₂＋3H₂O</code>，再消去兩側各 1 個 <code>H₂O</code> 即得最簡平衡式（整數式：<code>2CH₃OH＋3O₂ → 2CO₂＋4H₂O</code>）。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🔥 板書結論：燃料電池<span class="cloze">比直接燃燒效率更高</span>（免經熱機損耗）！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 延伸思維專區 -->
+    <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
+        <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
+          <span>🧠 【展氏新解】延伸思維：鋰離子 vs. 鋰電池、酸／鹼燃料電池對照、效率真相與碳氧化數階梯</span>
+        </div>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">鋰電池辨析 · 酸鹼燃料電池 · 能量效率 · 壓降原因 · 氧化數階梯</span>
+      </div>
+
+      <div class="ext-grid">
+
+        <!-- 區塊 A -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
+            📌 A. 鋰離子電池 vs. 鋰（金屬）電池（大考最常考差別）
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            板書特別註記「<b>不是鋰電池</b>」，因為兩者負極材料與充放電性質完全不同：
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>鋰（金屬）電池</th>
+                <th>鋰離子電池</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>充放電類型</b></td>
+                <td><b>一次電池</b>（不可充）</td>
+                <td><b>二次電池</b>（可充放電）</td>
+              </tr>
+              <tr>
+                <td><b>負極材料</b></td>
+                <td>純金屬 <b>Li</b></td>
+                <td>嵌鋰石墨 <b>LiₓC₆</b>（無金屬 Li 片）</td>
+              </tr>
+              <tr>
+                <td><b>正極材料</b></td>
+                <td>MnO₂ 等（常見型）</td>
+                <td><b>Li₍₁₋ₓ₎CoO₂</b> 等層狀氧化物</td>
+              </tr>
+              <tr>
+                <td><b>常見電壓 / 用途</b></td>
+                <td>約 <b>3.0 V</b>（鈕扣型電池）</td>
+                <td>額定約 <b>3.6～3.7 V</b>（手機、筆電、電動車）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 B -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
+            📌 B. 氫氧燃料電池：「酸性（PEM）」vs.「鹼性（KOH）」
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            考題有時換成 <b>KOH(aq)</b> 當電解質，記得看清環境改寫半反應，總反應與理論 <b>E° = 1.23 V</b> 都相同：
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>酸性（質子交換膜 PEM）</th>
+                <th>鹼性（KOH 水溶液）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>負極（氧化）</b></td>
+                <td><code>H₂ → 2H⁺＋2e⁻</code></td>
+                <td><code>H₂＋2OH⁻ → 2H₂O＋2e⁻</code></td>
+              </tr>
+              <tr>
+                <td><b>正極（還原）</b></td>
+                <td><code>½O₂＋2H⁺＋2e⁻ → H₂O</code></td>
+                <td><code>½O₂＋H₂O＋2e⁻ → 2OH⁻</code></td>
+              </tr>
+              <tr>
+                <td><b>離子移動方向</b></td>
+                <td><b>H⁺</b>：負極 → 正極</td>
+                <td><b>OH⁻</b>：正極 → 負極</td>
+              </tr>
+              <tr>
+                <td><b>總反應 / E°</b></td>
+                <td colspan="2"><code>H₂ ＋ ½O₂ → H₂O</code>（理論 <b>E° ＝ 1.23 V</b>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 C -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-green); font-size:0.88rem;">
+            📌 C. 為何燃料電池「比直接燃燒效率更高」？
+          </div>
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.65; margin-top:auto;">
+            • <b>傳統火力／內燃機</b>：<code>化學能 → 熱能 → 動能 → 電能</code>，受限於熱力學<b>卡諾循環</b>，能量大量以廢熱散失，一般效率多落在約 <b>25%～45%</b>。<br>
+            • <b>燃料電池</b>：<code>化學能 → 電能</code>（一步電化學直接轉換），跳過燃燒生熱過程，一般發電效率可達約 <b>40%～60%</b>；若搭配廢熱回收（熱電聯產），整體利用率還能更高。<br>
+            • <b>附註：為何比喻成內燃機？</b>因為它本身不儲存有限燃料，需持續輸入燃料與氧氣才發電，屬於「開放式連續發電裝置」。
+          </div>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-red); font-size:0.88rem;">
+            📌 D. 理論 E° ＝ 1.23 V，為何實際輸出常小於 1 V？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            雖然熱力學算出的開路標準電動勢達 <b>1.23 V</b>，但接上負載實際放電時會受到三大損耗（極化壓降）影響：
+          </p>
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>① 活化極化</b>：正極氧氣還原反應（ORR）活化能較高、速率較慢（因此兩極需昂貴的 <b>Pt 鉑觸媒</b>降低活化能），初期就先損失一段電壓。<br>
+            • <b>② 歐姆損失</b>：質子交換膜、電極與導線本身具有電阻，電流通過產生 <b>I·R 壓降</b>。<br>
+            • <b>③ 濃差極化</b>：高電流放電時，反應氣體擴散補充不及或生成水淹沒觸媒孔道，使工作電壓再往下掉，故單組實務多在約 <b>0.6～0.8 V</b>（需多組串聯成電池堆）。
+          </div>
+        </div>
+
+        <!-- 區塊 E（全寬） -->
+        <div class="ext-span-full" style="background: var(--ext-inner-box); border: 1px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem;">
+            📌 E. 氧化數電負度法延伸：從甲烷到二氧化碳的「碳氧化數階梯」
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            套用圖 4 的規則（<b>每條共價鍵：電負度大者 −1、小者 +1</b>；同種原子成鍵算 0；一般記 <code>O＝3.5 ＞ C＝2.5 ＞ H＝2.1</code>），一秒就能算出有機物中碳的氧化數：
+          </p>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>有機物 / 產物</th>
+                <th>甲烷 CH₄</th>
+                <th>甲醇 CH₃OH</th>
+                <th>甲醛 HCHO</th>
+                <th>甲酸 HCOOH</th>
+                <th>二氧化碳 CO₂</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>碳周圍共價鍵</b></td>
+                <td>4 條 C–H</td>
+                <td>3 條 C–H ＋ 1 條 C–O</td>
+                <td>2 條 C–H ＋ 1 條 C＝O</td>
+                <td>1 條 C–H ＋ 1 條 C–O ＋ 1 條 C＝O</td>
+                <td>2 條 C＝O</td>
+              </tr>
+              <tr>
+                <td><b>計算式</b></td>
+                <td>4×(−1)</td>
+                <td>3×(−1) ＋ 1×(+1)</td>
+                <td>2×(−1) ＋ 1×(+2)</td>
+                <td>1×(−1) ＋ 1×(+1) ＋ 1×(+2)</td>
+                <td>2×(+2)</td>
+              </tr>
+              <tr>
+                <td><b>碳氧化數</b></td>
+                <td style="color:var(--chalk-cyan); font-weight:900;">−4</td>
+                <td style="color:var(--chalk-cyan); font-weight:900;">−2</td>
+                <td style="color:var(--chalk-green); font-weight:900;">0</td>
+                <td style="color:var(--chalk-orange); font-weight:900;">＋2</td>
+                <td style="color:var(--chalk-red); font-weight:900;">＋4</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.74rem; color:var(--text-sub); line-height:1.55;">
+            💡 <b>補充（為何選甲醇 CH₃OH？）</b>：相較氫氣難儲存，甲醇在常溫為<b>液體</b>、體積能量密度高且方便攜帶補給；但其缺點是容易產生 <b>CO 中間產物毒化 Pt 觸媒</b>，且可能透過交換膜滲透（crossover）降低電池效率。每反應 <b>1 mol CH₃OH</b> 共轉移 <b>6 mol e⁻</b>！
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 展哥講解：終極 SOP -->
+      <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+        <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
+          💡 展哥講解：四大電池 × 鋰離子 × 燃料電池「三步解題 SOP」
+        </div>
+        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
+          <b>1. 先認電壓與類別</b>：乾電池 <b>1.5 V</b>（一次）、鉛蓄電池 <b>2.0 V</b>／槽（二次）、鋰離子電池 <b>3.6 V</b>（二次，非金屬鋰電池）、燃料電池理論 <b>1.23 V</b> 但實際 <b>&lt; 1 V</b>（持續補燃料）。<br>
+          <b>2. 鋰離子盯「非水」與「嵌層」</b>：電解質必為有機溶劑（如 <b>LiClO₄</b>）；放電時負極石墨層 <b>LiₓC₆</b> 吐出 <b>Li⁺</b>，與外電路 <b>e⁻</b> 一起往正極氧化鈷 <b>Li₍₁₋ₓ₎CoO₂</b> 匯合形成 <b>LiCoO₂</b>；充電全反過來。<br>
+          <b>3. 燃料電池盯「離子穿膜」與「氧化數差」</b>：酸性 PEM 記 <b>H⁺ 往正極</b>、鹼性 KOH 記 <b>OH⁻ 往負極</b>；遇到有機燃料（如 CH₃OH → CO₂）立刻畫結構、按電負度算碳氧化數差（<b>−2 → +4 ⇒ 失 6e⁻</b>），配平永遠不出错！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 頁尾版權 -->
+    <div class="footer">
+      <div>展氏新解 · 實用電池：四大電池比較、鋰離子電池與燃料電池（氫氧／甲醇）</div>
+      <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">1</span> 次
+      </div>
+    </div>
 
   </div>
-</div>
 
-</main>
-
-<footer>
-  化學鍵與物質結構｜學生診斷與教師分析系統
-</footer>
-
-<iframe name="uploadFrame" hidden title="資料上傳"></iframe>
-
-<script>
-'use strict';
-
-// ==================================================
-// Google Apps Script
-// ==================================================
-
-const GAS_URL =
-'https://script.google.com/macros/s/AKfycbxzVMFRmn1e8ZNPo-kvXPDy27Q9CUq0EyfeBH3KZXYIx-WsfTXhD3zlveK9cAxTw_cXyw/exec';
-
-const QUIZ_VERSION='bond-quiz-15-2026-11-v1';
-const STORAGE_KEY='bond_quiz_embedded_2026_v1';
-const LETTERS=['A','B','C','D','E'];
-
-// ==================================================
-// 15 題完整題庫
-// ==================================================
-
-const QUESTIONS=[
-{
- id:1,type:'single',
- skill:'化學鍵與路易斯結構',
- title:'電子組態與化學鍵',
- stem:'X 的電子層分布為 2、8、2；Y 的電子層分布為 2、6。X 和 Y 形成穩定化合物 Z，下列何者正確？',
- options:[
- 'Z 的化學式為 XY₂，屬於共價化合物。',
- 'X 與 Y 各共用兩對電子形成雙鍵。',
- 'Z 的化學式為 XY，主要由正、負離子間的靜電吸引力維繫。',
- 'Z 中 X 為 −2 價、Y 為 +2 價。',
- 'Z 為金屬晶體，可藉自由電子導電。'
- ],
- answer:'C',
- explain:'X 是 Mg，Y 是 O；化合物為 MgO，屬於離子晶體。'
-},
-{
- id:2,type:'multiple',
- skill:'化學鍵與路易斯結構',
- title:'路易斯結構與鍵結電子對',
- stem:'氧氣 O₂ 和乙炔根 C₂²⁻ 的化學鍵敘述，哪些正確？',
- options:[
- 'O₂ 中兩個氧原子之間具有兩對鍵結電子對。',
- 'C₂²⁻ 中兩個碳原子間具有三對鍵結電子對。',
- 'C₂²⁻ 的總價電子數為 8 個。',
- 'C₂²⁻ 中每個碳原子各具有一對孤電子對。',
- 'O₂ 和 C₂²⁻ 的鍵級相同。'
- ],
- answer:'ABD',
- explain:'O₂ 為雙鍵；C₂²⁻ 有 10 個價電子，碳碳間為三鍵且兩端各有一對孤電子對。'
-},
-{
- id:3,type:'multiple',
- skill:'化學鍵與路易斯結構',
- title:'離子化合物一定只有離子鍵嗎？',
- stem:'分析 MgO、CaC₂、NaOH、NH₄Cl 與 H₂O 的鍵結，哪些正確？',
- options:[
- 'MgO 是由獨立 MgO 分子組成。',
- 'CaC₂ 是具有共價鍵的離子化合物。',
- 'NaOH 內只有離子鍵，完全沒有共價鍵。',
- 'NH₄Cl 中 NH₄⁺ 內部具有 N—H 共價鍵。',
- 'H₂O 中 O—H 鍵為極性共價鍵。'
- ],
- answer:'BDE',
- explain:'CaC₂ 的 C₂²⁻、NaOH 的 OH⁻ 及 NH₄Cl 的 NH₄⁺ 內部均有共價鍵；離子之間有靜電吸引力。'
-},
-{
- id:4,type:'single',
- skill:'晶體性質與導電性',
- title:'晶體性質與導電性',
- stem:'比較 NaCl、MgO、O₂、Au 的導電性與物理性質，何者正確？',
- options:[
- '固態 NaCl 可藉自由移動的 Na⁺ 導電。',
- '熔融態 MgO 可藉由移動的正、負離子導電。',
- '固態 O₂ 高熔點，因氧分子間有離子鍵。',
- '固態 Au 因電子固定而無法導電。',
- '固態 MgO 具有延展性，可拉成細線。'
- ],
- answer:'B',
- explain:'熔融態離子化合物的離子可移動；固態離子晶體通常不導電，金屬則藉離域電子導電。'
-},
-{
- id:5,type:'multiple',
- skill:'晶體性質與導電性',
- title:'氧與硫的鍵結與電解質',
- stem:'氧與硫均屬第 16 族，下列哪些敘述正確？',
- options:[
- '氧與硫原子的價電子數皆為 6。',
- 'S₈ 固體主要由 S²⁻ 與正離子間的離子鍵維繫。',
- 'S₈ 分子內相鄰硫原子以共價鍵結合。',
- '稀硫酸是非電解質，不產生離子。',
- '稀硫酸水溶液可導電，因為含有可移動離子。'
- ],
- answer:'ACE',
- explain:'O 與 S 皆有 6 個價電子；S₈ 為共價分子，硫酸溶液含離子而能導電。'
-},
-{
- id:6,type:'single',
- skill:'化學反應與計量',
- title:'碳化鈣反應式配平',
- stem:'磺火捕魚使用 CaC₂ 與水產生乙炔：CaC₂＋xH₂O → Ca(OH)₂＋yC₂H₂。平衡後 x、y 分別為何？',
- options:[
- 'x＝1，y＝1',
- 'x＝2，y＝1',
- 'x＝2，y＝2',
- 'x＝1，y＝2',
- 'x＝3，y＝1'
- ],
- answer:'B',
- explain:'正確反應式為 CaC₂＋2H₂O → Ca(OH)₂＋C₂H₂。'
-},
-{
- id:7,type:'multiple',
- skill:'化學反應與計量',
- title:'碳化鈣與莫耳計量',
- stem:'將純 CaC₂ 12.8 g 加入足量水。CaC₂ 式量為 64；NTP 氣體莫耳體積 24.5 L/mol。哪些正確？',
- options:[
- '原本 CaC₂ 為 0.20 mol。',
- '理論上產生 0.40 mol 乙炔。',
- '乙炔在 NTP 下體積為 4.90 L。',
- '理論上生成 Ca(OH)₂ 0.20 mol。',
- '每 1 mol CaC₂ 可生成 2 mol 乙炔。'
- ],
- answer:'ACD',
- explain:'CaC₂ 是 0.20 mol，與乙炔、Ca(OH)₂ 的莫耳比皆為 1：1；乙炔體積 0.20×24.5＝4.90 L。'
-},
-{
- id:8,type:'single',
- skill:'化學鍵與路易斯結構',
- title:'乙炔的路易斯結構',
- stem:'依照八隅體規則分析乙炔 C₂H₂，下列何者正確？',
- options:[
- '兩碳之間為單鍵，各有三對孤電子對。',
- '兩碳之間為雙鍵，每碳各連一氫且滿足八隅體。',
- '兩碳之間為三鍵，每碳各與一氫形成單鍵。',
- '乙炔由 C²⁺ 與 H⁻ 組成，屬離子化合物。',
- '乙炔分子內沒有共價鍵。'
- ],
- answer:'C',
- explain:'乙炔的結構為 H—C≡C—H，碳碳三鍵，每個碳另與氫形成單鍵。'
-},
-{
- id:9,type:'multiple',
- skill:'酸鹼與電解質',
- title:'KOH 的離子鍵與共價鍵',
- stem:'某學生認為「KOH 是離子化合物，所以裡面只有離子鍵」。哪些敘述正確？',
- options:[
- 'KOH 溶於水時須先打斷 OH⁻ 內的 O—H 鍵。',
- '固態 KOH 有 K⁺ 與 OH⁻ 間的靜電吸引力。',
- 'OH⁻ 內部的 O—H 鍵是共價鍵。',
- 'KOH 溶液稀釋後 H⁺ 濃度下降。',
- '25°C 時，鹼性 KOH 溶液稀釋後 K⁺ 濃度下降、H⁺ 濃度上升。'
- ],
- answer:'BCE',
- explain:'K⁺ 與 OH⁻ 間屬離子作用，OH⁻ 內的 O—H 為共價鍵；鹼液稀釋時 H⁺ 濃度增加。'
-},
-{
- id:10,type:'single',
- skill:'酸鹼與電解質',
- title:'KOH 的 pH 計算',
- stem:'25°C 下把 0.056 g KOH 配成 100 mL 溶液，已知 KOH 莫耳質量為 56 g/mol 且完全解離。何者正確？',
- options:[
- 'pH＝2',
- 'pOH＝12',
- '[H⁺]＝10⁻² M',
- 'pH＝12',
- '溶液中的 K⁺ 與 OH⁻ 重新形成中性分子，所以不導電。'
- ],
- answer:'D',
- explain:'[OH⁻]＝(0.056÷56)÷0.1＝0.01 M；pOH＝2，pH＝12。'
-},
-{
- id:11,type:'multiple',
- skill:'奈米材料與氧化還原',
- title:'奈米金的氧化還原與鍵結',
- stem:'利用 HAuCl₄ 與檸檬酸鈉製作金奈米粒子，哪些敘述正確？',
- options:[
- 'Au(III) 得電子成 Au(0)，屬還原。',
- '檸檬酸鈉將 Au(III) 氧化成 Au(0)，所以是氧化劑。',
- '金屬金的原子間主要以金屬鍵維繫。',
- '奈米金的顏色與局域表面電漿共振有關。',
- '金奈米粒子一定不能通過普通濾紙。'
- ],
- answer:'ACD',
- explain:'檸檬酸鈉提供還原作用使 Au(III) 還原成 Au(0)；金屬有金屬鍵，奈米金顏色與表面電漿共振有關。'
-},
-{
- id:12,type:'single',
- skill:'奈米材料與氧化還原',
- title:'奈米金原子數估算',
- stem:'球形金奈米粒子直徑 30 nm，金原子半徑 0.15 nm；忽略排列空隙，約有多少金原子？',
- options:[
- '10²','10³','10⁴','10⁶','10⁹'
- ],
- answer:'D',
- explain:'半徑比 15÷0.15＝100；體積比為 100³＝10⁶。'
-},
-{
- id:13,type:'multiple',
- skill:'晶體性質與導電性',
- title:'四種物質的導電機制',
- stem:'甲：Mg；乙：MgO；丙：O₂；丁：KOH 水溶液。哪些敘述正確？',
- options:[
- '固態 Mg 主要靠離域電子導電。',
- '固態 MgO 可直接靠移動的 Mg²⁺ 導電。',
- '熔融態 MgO 可靠正負離子移動導電。',
- '氧氣分子有共價鍵，所以一般氧氣必定導電。',
- 'KOH 水溶液能藉可移動離子導電。'
- ],
- answer:'ACE',
- explain:'金屬靠離域電子；熔融離子晶體與電解質水溶液則靠可移動離子導電。'
-},
-{
- id:14,type:'multiple',
- skill:'化學鍵與路易斯結構',
- title:'分子與離子晶體比較',
- stem:'比較 O₂、S₈、MgO、CaC₂，哪些敘述正確？',
- options:[
- 'O₂ 與 S₈ 都是分子物質。',
- 'MgO 與 CaC₂ 都由獨立分子組成。',
- 'S₈ 固體熔化必先破壞全部 S—S 共價鍵。',
- 'CaC₂ 的 C₂²⁻ 含碳碳三鍵。',
- '離子化合物內部不可能有共價鍵。'
- ],
- answer:'AD',
- explain:'O₂、S₈ 為分子物質；CaC₂ 是含有 C₂²⁻（碳碳三鍵）的離子化合物。'
-},
-{
- id:15,type:'multiple',
- skill:'化學鍵與路易斯結構',
- title:'化學鍵綜合實驗',
- stem:'甲：MgO 0.10 mol；乙：CaC₂ 0.10 mol。乙與足量水完全反應，哪些正確？',
- options:[
- '0.10 mol MgO 是 0.10 mol 獨立 MgO 分子。',
- '0.10 mol CaC₂ 可生成 0.10 mol 乙炔。',
- '0.10 mol MgO 含 Mg²⁺、O²⁻ 各 0.10 mol。',
- 'CaC₂ 內完全沒有共價鍵。',
- 'MgO 與 CaC₂ 晶體皆有正負離子的靜電吸引力。'
- ],
- answer:'BCE',
- explain:'MgO 沒有獨立分子；0.10 mol MgO 含正負離子各 0.10 mol；CaC₂ 與乙炔為 1：1 且兼具離子作用與共價鍵。'
-}
-];
-
-// ==================================================
-// 應具備能力
-// ==================================================
-
-const ABILITIES=[
- '判斷電子組態與離子鍵形成',
- '繪製路易斯結構與判斷鍵級',
- '辨認離子化合物中的共價鍵',
- '比較晶體導電條件與機制',
- '理解價電子、分子鍵與電解質',
- '配平化學反應式',
- '運用莫耳比計算氣體體積',
- '判斷乙炔三鍵與八隅體',
- '區分 KOH 內的離子鍵與共價鍵',
- '計算強鹼濃度與 pH',
- '辨認氧化還原與奈米金性質',
- '利用體積比估算原子數',
- '比較不同物質導電機制',
- '區分分子物質與離子晶體',
- '整合化學鍵與化學計量'
-];
-
-// ==================================================
-// 基本工具
-// ==================================================
-
-const $=id=>document.getElementById(id);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-
-function newId(){
- if(crypto.randomUUID)return crypto.randomUUID();
- const b=new Uint8Array(16);
- crypto.getRandomValues(b);
- return 'q_'+[...b]
-   .map(x=>x.toString(16).padStart(2,'0'))
-   .join('');
-}
-
-function postForm(payload){
- const f=document.createElement('form');
- f.method='POST';
- f.action=GAS_URL;
- f.target='uploadFrame';
- f.hidden=true;
-
- const h=document.createElement('input');
- h.type='hidden';
- h.name='payload';
- h.value=JSON.stringify(payload);
-
- f.appendChild(h);
- document.body.appendChild(f);
- f.submit();
- f.remove();
-}
-
-function apiGet(action,params={},retries=2){
- return new Promise((resolve,reject)=>{
-  let attempt=0;
-  const run=()=>{
-   attempt++;
-   const cb='cb_'+Date.now()+'_'+
-     Math.random().toString(36).slice(2);
-
-   const url=new URL(GAS_URL);
-   url.searchParams.set('action',action);
-   url.searchParams.set('callback',cb);
-
-   Object.entries(params).forEach(([k,v])=>
-     url.searchParams.set(k,String(v))
-   );
-
-   const script=document.createElement('script');
-   let finished=false;
-
-   const cleanup=()=>{
-    clearTimeout(timer);
-    script.remove();
-    try{delete window[cb]}catch(e){}
-   };
-
-   const fail=err=>{
-    if(finished)return;
-    finished=true;
-    cleanup();
-    if(attempt<retries){
-     setTimeout(run,700);
-    }else{
-     reject(err);
-    }
-   };
-
-   window[cb]=data=>{
-    if(finished)return;
-    finished=true;
-    cleanup();
-    resolve(data);
-   };
-
-   script.onerror=()=>fail(
-     new Error('Apps Script 連線失敗')
-   );
-
-   const timer=setTimeout(()=>
-    fail(new Error('Apps Script 查詢逾時')),
-    16000
-   );
-
-   script.src=url.toString();
-   document.head.appendChild(script);
-  };
-
-  run();
- });
-}
-
-function downloadCSV(rows,filename){
- const csv='\ufeff'+rows.map(r=>
-  r.map(v=>'"'+String(v??'')
-    .replace(/"/g,'""')+'"').join(',')
- ).join('\r\n');
-
- const url=URL.createObjectURL(
-  new Blob([csv],{
-   type:'text/csv;charset=utf-8'
-  })
- );
-
- const a=document.createElement('a');
- a.href=url;
- a.download=filename;
- a.click();
-
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function escapeHTML(v){
- return String(v??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
-
-// ==================================================
-// 身分選擇
-// ==================================================
-
-let teacherToken='';
-let teacherData=null;
-let studentReady=false;
-
-function showMode(mode){
- $('roles').classList.toggle(
-  'hidden',mode!=='roles'
- );
- $('studentApp').classList.toggle(
-  'hidden',mode!=='student'
- );
- $('teacherLoginPanel').classList.toggle(
-  'hidden',mode!=='login'
- );
- $('teacherApp').classList.toggle(
-  'hidden',mode!=='teacher'
- );
- $('modebar').classList.toggle(
-  'hidden',mode==='roles'
- );
-
- $('modeLabel').textContent=
-  mode==='student'?'學生測驗':
-  mode==='teacher'?'教師錯題分析':'教師登入';
-
- window.scrollTo(0,0);
-}
-
-function showLogin(message=''){
- showMode('login');
- $('teacherPassword').value='';
- $('loginMsg').textContent=message;
- $('loginMsg').classList.toggle(
-  'hidden',!message
- );
- $('loginBtn').disabled=false;
-}
-
-// ==================================================
-// 學生作答與計分
-// ==================================================
-
-const state={
- index:0,
- answers:{},
- id:newId(),
- submitted:false,
- confirmed:false,
- snapshot:null,
- uploading:false
-};
-
-function who(){
- return {
-  className:$('className').value.trim(),
-  seat:$('seat').value.trim(),
-  name:$('studentName').value.trim()
- };
-}
-
-function picked(q){
- return state.answers[String(q.id)]||[];
-}
-
-function saveLocal(){
- try{
-  localStorage.setItem(
-   STORAGE_KEY,
-   JSON.stringify({
-    version:QUIZ_VERSION,
-    index:state.index,
-    answers:state.answers,
-    id:state.id,
-    submitted:state.submitted,
-    confirmed:state.confirmed,
-    snapshot:state.snapshot,
-    identity:who()
-   })
-  );
- }catch(e){console.warn(e)}
-}
-
-function restoreLocal(){
- try{
-  const old=JSON.parse(
-   localStorage.getItem(STORAGE_KEY)||'null'
-  );
-
-  if(!old||old.version!==QUIZ_VERSION)return;
-
-  state.index=Math.max(
-   0,Math.min(14,Number(old.index)||0)
-  );
-  state.answers=old.answers||{};
-  state.id=/^[A-Za-z0-9_-]{15,100}$/.test(
-   old.id||''
-  )?old.id:state.id;
-
-  state.submitted=!!old.submitted;
-  state.confirmed=!!old.confirmed;
-  state.snapshot=old.snapshot||null;
-
-  if(state.submitted&&!state.snapshot){
-   state.submitted=false;
-   state.confirmed=false;
-  }
-
-  $('className').value=
-   old.identity?.className||'';
-  $('seat').value=old.identity?.seat||'';
-  $('studentName').value=
-   old.identity?.name||'';
-
- }catch(e){console.warn(e)}
-}
-
-function renderNav(){
- let count=0;
- $('numbergrid').replaceChildren();
-
- QUESTIONS.forEach((q,i)=>{
-  const done=picked(q).length>0;
-  if(done)count++;
-
-  const b=document.createElement('button');
-  b.className='num'+
-   (done?' done':'')+
-   (i===state.index?' active':'');
-  b.textContent=q.id;
-  b.disabled=state.submitted;
-
-  b.onclick=()=>{
-   state.index=i;
-   saveLocal();
-   renderQuestion();
-  };
-  $('numbergrid').appendChild(b);
- });
-
- $('progressText').textContent=count+' / 15';
- $('progressFill').style.width=count/15*100+'%';
-}
-
-function renderQuestion(){
- const q=QUESTIONS[state.index];
-
- $('quizPanel').classList.remove('hidden');
- $('resultPanel').classList.add('hidden');
-
- $('skill').textContent=q.skill;
- $('qtype').textContent=
-  q.type==='single'?'單選題':'多選題';
- $('questionTitle').textContent=
-  '第 '+q.id+' 題｜'+q.title;
- $('questionStem').textContent=q.stem;
-
- $('options').replaceChildren();
-
- q.options.forEach((text,i)=>{
-  const letter=LETTERS[i];
-  const chosen=picked(q).includes(letter);
-
-  const label=document.createElement('label');
-  label.className='option'+
-   (chosen?' checked':'');
-
-  const input=document.createElement('input');
-  input.type=q.type==='single'?'radio':'checkbox';
-  input.name='q'+q.id;
-  input.checked=chosen;
-
-  input.onchange=()=>{
-   if(q.type==='single'){
-    state.answers[String(q.id)]=[letter];
-   }else{
-    state.answers[String(q.id)]=input.checked
-     ?[...new Set([...picked(q),letter])]
-     :picked(q).filter(x=>x!==letter);
-   }
-   saveLocal();
-   renderQuestion();
-  };
-
-  const span=document.createElement('span');
-  span.textContent='('+letter+') '+text;
-
-  label.append(input,span);
-  $('options').appendChild(label);
- });
-
- $('prev').disabled=state.index===0;
- $('next').disabled=state.index===14;
- renderNav();
-}
-
-function scoreOne(q,ans){
- if(!ans.length)return 0;
-
- const wrong=LETTERS.filter(c=>
-  ans.includes(c)!==q.answer.includes(c)
- ).length;
-
- if(wrong===0)return 2;
- if(q.type==='single')return 0;
- if(wrong===1)return 1.2;
- if(wrong===2)return 0.4;
- return 0;
-}
-
-function grade(){
- const details=QUESTIONS.map(q=>({
-  q,
-  selected:[...picked(q)].sort(),
-  points:scoreOne(q,picked(q))
- }));
-
- const skills={};
- let full=0,partial=0;
-
- details.forEach(d=>{
-  if(d.points===2)full++;
-  else if(d.points>0)partial++;
-
-  if(!skills[d.q.skill]){
-   skills[d.q.skill]={score:0,max:0};
-  }
-
-  skills[d.q.skill].score=+(
-   skills[d.q.skill].score+d.points
-  ).toFixed(1);
-  skills[d.q.skill].max+=2;
- });
-
- return {
-  total:+details.reduce(
-   (s,d)=>s+d.points,0
-  ).toFixed(1),
-  full,
-  partial,
-  zero:15-full-partial,
-  details,
-  skills
- };
-}
-
-function buildSnapshot(){
- const g=grade();
-
- return {
-  submissionId:state.id,
-  version:QUIZ_VERSION,
-  ...who(),
-  answers:Object.fromEntries(
-   QUESTIONS.map(q=>[
-    String(q.id),[...picked(q)].sort()
-   ])
-  ),
-  wrong:g.details
-   .filter(d=>d.points<2)
-   .map(d=>({
-    id:d.q.id,
-    title:d.q.title,
-    skill:d.q.skill,
-    stem:d.q.stem,
-    options:d.q.options,
-    selected:d.selected,
-    explain:d.q.explain
-   })),
-  clientScore:g.total
- };
-}
-
-function renderResults(status,confirmed){
- const g=grade();
- const person=state.snapshot;
-
- $('quizPanel').classList.add('hidden');
- $('resultPanel').classList.remove('hidden');
-
- $('saveStatus').className=
-  'notice '+(confirmed?'':'warn');
- $('saveStatus').textContent=status;
-
- $('studentLabel').textContent=
-  person.className+' 班 '+
-  person.seat+' 號 '+person.name;
- $('totalScore').textContent=g.total+' / 30 分';
-
- $('metrics').replaceChildren();
-
- [
-  ['完全正確',g.full],
-  ['部分給分',g.partial],
-  ['零分／未答',g.zero]
- ].forEach(([label,value])=>{
-  const d=document.createElement('div');
-  d.className='metric';
-
-  const b=document.createElement('strong');
-  b.textContent=value;
-
-  d.append(b,document.createTextNode(label));
-  $('metrics').appendChild(d);
- });
-
- $('skillStats').replaceChildren();
-
- Object.entries(g.skills).forEach(([key,s])=>{
-  const d=document.createElement('div');
-  d.className='skill';
-
-  const t=document.createElement('div');
-  t.textContent=key+'：'+s.score+' / '+s.max;
-
-  const bar=document.createElement('div');
-  bar.className='track';
-
-  const fill=document.createElement('div');
-  fill.style.width=s.score/s.max*100+'%';
-
-  bar.appendChild(fill);
-  d.append(t,bar);
-  $('skillStats').appendChild(d);
- });
-
- const weak=Object.entries(g.skills)
-  .filter(([,s])=>s.score/s.max<.8)
-  .sort((a,b)=>
-   a[1].score/a[1].max-
-   b[1].score/b[1].max
-  );
-
- $('advice').textContent=weak.length
-  ?'建議優先複習：'+
-    weak.slice(0,3).map(x=>x[0]).join('、')
-  :'所有概念得分率均達 80% 以上。';
-
- $('reviews').replaceChildren();
-
- g.details.forEach(d=>{
-  const box=document.createElement('article');
-  box.className='review';
-
-  const h=document.createElement('h3');
-  h.textContent='第 '+d.q.id+' 題｜'+d.q.title;
-
-  const p=document.createElement('p');
-  p.className=d.points===2?'correct':'wrong';
-  p.textContent=
-   '得分 '+d.points+'/2｜學生作答：'+
-   (d.selected.join('、')||'未作答')+
-   '｜正解：'+d.q.answer.split('').join('、');
-
-  const ex=document.createElement('div');
-  ex.className='explain';
-  ex.textContent='解析：'+d.q.explain;
-
-  const detail=document.createElement('details');
-  const summary=document.createElement('summary');
-  summary.textContent='查看完整題目與選項';
-  detail.appendChild(summary);
-
-  const stem=document.createElement('p');
-  stem.textContent=d.q.stem;
-  detail.appendChild(stem);
-
-  d.q.options.forEach((opt,i)=>{
-   const letter=LETTERS[i];
-   const item=document.createElement('p');
-
-   item.textContent='('+letter+') '+opt;
-
-   if(d.q.answer.includes(letter)){
-    item.className='correct';
-   }else if(d.selected.includes(letter)){
-    item.className='wrong';
-   }
-
-   detail.appendChild(item);
-  });
-
-  box.append(h,p,ex,detail);
-  $('reviews').appendChild(box);
- });
-
- $('retry').classList.toggle(
-  'hidden',confirmed
- );
-}
-
-async function verifySave(){
- for(let i=0;i<8;i++){
-  await sleep(i===0?1400:1600);
-  try{
-   const r=await apiGet('status',{
-    id:state.id
-   });
-   if(r.ok&&r.recorded)return true;
-  }catch(e){console.warn(e)}
- }
- return false;
-}
-
-async function upload(){
- if(state.uploading||
-    state.confirmed||
-    !state.snapshot)return;
-
- state.uploading=true;
- $('retry').disabled=true;
-
- renderResults(
-  '正在上傳並確認成績……',false
- );
-
- try{
-  postForm(state.snapshot);
-  const ok=await verifySave();
-
-  if(ok){
-   state.confirmed=true;
-   saveLocal();
-   renderResults(
-    '成績已確認寫入 Google 試算表。',
-    true
-   );
-  }else{
-   renderResults(
-    '已完成計分，但尚未確認寫入。請再次重送或通知教師。',
-    false
-   );
-  }
- }catch(e){
-  renderResults(
-   '上傳失敗：'+e.message,false
-  );
- }finally{
-  state.uploading=false;
-  $('retry').disabled=false;
- }
-}
-
-function submitQuiz(){
- if(state.submitted)return;
-
- const person=who();
-
- if(!person.className||
-    !person.seat||
-    !person.name){
-  $('studentNotice').className='notice error';
-  $('studentNotice').textContent=
-   '請先填寫班級、座號及姓名。';
-  return;
- }
-
- const missing=QUESTIONS
-  .filter(q=>!picked(q).length)
-  .map(q=>q.id);
-
- const msg=missing.length
-  ?'第 '+missing.join('、')+
-   ' 題未作答，將以 0 分計算。確定交卷？'
-  :'確定交卷並上傳成績？';
-
- if(!confirm(msg))return;
-
- state.submitted=true;
- state.confirmed=false;
- state.snapshot=buildSnapshot();
-
- ['className','seat','studentName']
-  .forEach(id=>$(id).disabled=true);
-
- saveLocal();
- upload();
-}
-
-function restart(){
- if(!confirm('確定重新作答並建立新紀錄？'))return;
-
- state.index=0;
- state.answers={};
- state.id=newId();
- state.submitted=false;
- state.confirmed=false;
- state.snapshot=null;
-
- ['className','seat','studentName']
-  .forEach(id=>$(id).disabled=false);
-
- saveLocal();
- renderQuestion();
-}
-
-function downloadPersonal(){
- const g=grade();
- const p=state.snapshot;
-
- const rows=[[
-  '班級','座號','姓名','題號','概念',
-  '學生答案','正解','得分','題目'
- ]];
-
- g.details
-  .filter(d=>d.points<2)
-  .forEach(d=>rows.push([
-   p.className,p.seat,p.name,
-   d.q.id,d.q.skill,
-   d.selected.join(''),
-   d.q.answer,d.points,d.q.stem
-  ]));
-
- downloadCSV(rows,'化學鍵個人錯題.csv');
-}
-
-$('prev').onclick=()=>{
- if(state.index>0){
-  state.index--;
-  saveLocal();
-  renderQuestion();
- }
-};
-$('next').onclick=()=>{
- if(state.index<14){
-  state.index++;
-  saveLocal();
-  renderQuestion();
- }
-};
-$('clear').onclick=()=>{
- delete state.answers[
-  String(QUESTIONS[state.index].id)
- ];
- saveLocal();
- renderQuestion();
-};
-$('submit').onclick=submitQuiz;
-$('retry').onclick=upload;
-$('restart').onclick=restart;
-$('download').onclick=downloadPersonal;
-$('print').onclick=()=>window.print();
-
-['className','seat','studentName'].forEach(id=>
- $(id).addEventListener('input',saveLocal)
-);
-
-// ==================================================
-// 教師登入
-// ==================================================
-
-async function loginTeacher(){
- const password=$('teacherPassword').value;
-
- if(!password){
-  $('loginMsg').textContent=
-   '請輸入教師密碼。';
-  $('loginMsg').classList.remove('hidden');
-  return;
- }
-
- $('teacherPassword').value='';
- $('loginBtn').disabled=true;
- $('loginMsg').classList.remove('hidden');
- $('loginMsg').textContent=
-  '正在驗證教師密碼……';
-
- const loginId=newId();
-
- try{
-  postForm({
-   action:'teacherLogin',
-   loginId,
-   password
-  });
-
-  let result=null;
-
-  for(let i=0;i<12;i++){
-   await sleep(i===0?1200:1300);
-
-   try{
-    const r=await apiGet(
-     'loginStatus',
-     {id:loginId},
-     2
-    );
-
-    if(r.found||r.ok===false){
-     result=r;
-     break;
-    }
-   }catch(e){
-    if(i===11)throw e;
-   }
-  }
-
-  if(!result){
-   throw new Error(
-    '尚未收到登入結果，請檢查 Apps Script 部署。'
-   );
-  }
-
-  if(!result.ok||
-     !result.authenticated||
-     !result.token){
-   throw new Error(
-    result.error||'教師密碼錯誤'
-   );
-  }
-
-  teacherToken=result.token;
-  showMode('teacher');
-  await refreshTeacher();
-
- }catch(e){
-  $('loginMsg').textContent=
-   '登入失敗：'+e.message;
-  $('loginMsg').classList.remove('hidden');
- }finally{
-  $('loginBtn').disabled=false;
- }
-}
-
-function logoutTeacher(){
- const token=teacherToken;
-
- teacherToken='';
- teacherData=null;
- expandedQuestion=null;
-
- $('teacherContent').classList.add('hidden');
- $('teacherMetrics').replaceChildren();
- $('accuracyChart').replaceChildren();
- $('questionTable').replaceChildren();
- $('studentTable').replaceChildren();
- $('wrongList').replaceChildren();
-
- if(token){
-  postForm({
-   action:'teacherLogout',
-   token
-  });
- }
-
- showMode('roles');
-}
-
-// ==================================================
-// 教師資料處理
-// ==================================================
-
-function teacherFilters(){
- return {
-  cls:$('classFilter').value,
-  search:$('studentSearch').value
-   .trim().toLowerCase(),
-  qid:$('questionFilter').value,
-  score:$('scoreFilter').value
- };
-}
-
-function matchWrong(w,f){
- return (!f.cls||w.className===f.cls)
-  &&(!f.search||[w.name,w.seat].some(x=>
-   String(x).toLowerCase().includes(f.search)))
-  &&(!f.qid||
-   String(w.questionId)===f.qid)
-  &&(!f.score||(
-   f.score==='zero'
-    ?w.points===0
-    :w.points>0&&w.points<2
-  ));
-}
-
-function renderMetrics(){
- const o=teacherData.overview;
- $('teacherMetrics').replaceChildren();
-
- [
-  ['交卷人次',o.attempts],
-  ['不同學生',o.uniqueStudents],
-  ['平均分數',o.average]
- ].forEach(([label,value])=>{
-  const div=document.createElement('div');
-  div.className='teacherCard';
-
-  const n=document.createElement('strong');
-  n.textContent=value;
-
-  const t=document.createElement('span');
-  t.textContent=label;
-
-  div.append(n,t);
-  $('teacherMetrics').appendChild(div);
- });
-}
-
-function fillFilters(){
- const cf=$('classFilter');
- cf.innerHTML='<option value="">全部班級</option>';
-
- teacherData.classes.forEach(cls=>{
-  const option=document.createElement('option');
-  option.value=cls;
-  option.textContent=cls;
-  cf.appendChild(option);
- });
-
- const qf=$('questionFilter');
- qf.innerHTML='<option value="">全部題目</option>';
-
- QUESTIONS.forEach(q=>{
-  const option=document.createElement('option');
-  option.value=q.id;
-  option.textContent='第 '+q.id+' 題 '+q.title;
-  qf.appendChild(option);
- });
-
- fillAccuracyFilters();
-}
-
-// ==================================================
-// 長條圖：整體、班級、個人
-// ==================================================
-
-function accuracyPeople(){
- return Array.isArray(teacherData?.chartAttempts)
-  ?teacherData.chartAttempts:[];
-}
-
-function fillAccuracyFilters(){
- const people=accuracyPeople();
-
- const classes=[...new Set(
-  people.map(p=>p.className)
- )].sort();
-
- const select=$('accuracyClass');
- const old=select.value;
-
- select.replaceChildren();
-
- classes.forEach(cls=>{
-  const option=document.createElement('option');
-  option.value=cls;
-  option.textContent=cls;
-  select.appendChild(option);
- });
-
- if(classes.includes(old))select.value=old;
-
- fillAccuracyStudents();
-}
-
-function fillAccuracyStudents(){
- const people=accuracyPeople();
- const cls=$('accuracyClass').value;
-
- const select=$('accuracyStudent');
- const old=select.value;
-
- select.replaceChildren();
-
- people.filter(p=>
-  !cls||p.className===cls
- ).sort((a,b)=>
-  String(a.seat).localeCompare(
-   String(b.seat),'zh-Hant',{numeric:true}
-  )
- ).forEach(p=>{
-  const option=document.createElement('option');
-  option.value=[
-   p.className,p.seat,p.name
-  ].join('|');
-
-  option.textContent=
-   p.className+' 班 '+
-   p.seat+' 號 '+p.name;
-
-  select.appendChild(option);
- });
-
- if([...select.options].some(x=>x.value===old)){
-  select.value=old;
- }
-
- drawAccuracy();
-}
-
-function selectedPeople(){
- const scope=$('accuracyScope').value;
-
- let people=accuracyPeople();
-
- if(scope!=='all'){
-  people=people.filter(p=>
-   p.className===$('accuracyClass').value
-  );
- }
-
- if(scope==='student'){
-  const id=$('accuracyStudent').value;
-  people=people.filter(p=>
-   [p.className,p.seat,p.name].join('|')===id
-  );
- }
-
- return people;
-}
-
-// ==================================================
-// 學生選項比對
-//
-// 現有後端 chartAttempts 有逐題得分，
-// 錯題明細有學生實際選項。
-// 利用最新答卷 ID 找到對應錯題。
-// ==================================================
-
-function latestAttemptFor(person){
- if(!teacherData||!person)return null;
-
- const list=teacherData.attempts||[];
-
- return list.find(a=>
-  String(a.className)===String(person.className) &&
-  String(a.seat)===String(person.seat) &&
-  String(a.name)===String(person.name)
- )||null;
-}
-
-function actualStudentAnswer(person,questionId){
- if(!person)return null;
-
- const attempt=latestAttemptFor(person);
-
- if(!attempt)return null;
-
- const q=QUESTIONS.find(x=>x.id===questionId);
- if(!q)return null;
-
- const score=Number(
-  person.scores?.[questionId-1]
- );
-
- // 完全正確時，作答集合等於標準答案。
- if(score===2){
-  return q.answer.split('');
- }
-
- const wrong=(teacherData.wrong||[]).find(w=>
-  String(w.id)===String(attempt.id) &&
-  Number(w.questionId)===questionId
- );
-
- if(!wrong)return null;
-
- return String(wrong.selected||'')
-  .toUpperCase()
-  .split('')
-  .filter(x=>LETTERS.includes(x));
-}
-
-// ==================================================
-// 題目在長條圖下方展開
-// ==================================================
-
-let expandedQuestion=null;
-
-function hideExpandedQuestion(){
- const detail=$('accuracyChart')
-  .querySelector('.questionDetail');
-
- if(detail)detail.remove();
-
- $('accuracyChart')
-  .querySelectorAll('.qButton')
-  .forEach(b=>b.classList.remove('open'));
-
- expandedQuestion=null;
-}
-
-function showQuestionDetail(id,row,button){
- if(expandedQuestion===id){
-  hideExpandedQuestion();
-  return;
- }
-
- hideExpandedQuestion();
- expandedQuestion=id;
- button.classList.add('open');
-
- const q=QUESTIONS.find(x=>x.id===id);
- if(!q)return;
-
- const scope=$('accuracyScope').value;
- const people=selectedPeople();
-
- const person=
-  scope==='student'&&people.length===1
-  ?people[0]:null;
-
- const studentAnswers=person
-  ?actualStudentAnswer(person,id)
-  :null;
-
- const correctAnswers=q.answer.split('');
-
- const detail=document.createElement('div');
- detail.className='questionDetail';
-
- const top=document.createElement('div');
- top.className='qdTop';
-
- const heading=document.createElement('h3');
- heading.textContent=
-  '第 '+id+' 題｜'+q.title;
-
- const close=document.createElement('button');
- close.className='qdClose';
- close.type='button';
- close.textContent='×';
- close.onclick=hideExpandedQuestion;
-
- top.append(heading,close);
-
- const ability=document.createElement('p');
- ability.className='small';
- ability.textContent=
-  '應具備能力：'+ABILITIES[id-1];
-
- const stem=document.createElement('p');
- stem.className='qdStem';
- stem.textContent=q.stem;
-
- detail.append(top,ability,stem);
-
- // 個別學生的作答資訊
- if(person){
-  const info=document.createElement('div');
-  info.className='qdAnswer';
-
-  const whoText=document.createElement('div');
-  whoText.textContent=
-   person.className+' 班 '+
-   person.seat+' 號 '+person.name;
-  info.appendChild(whoText);
-
-  const answer=document.createElement('div');
-  const label=document.createElement('strong');
-  label.textContent='學生作答：';
-
-  const value=document.createElement('span');
-  value.textContent=studentAnswers===null
-   ?'原始選項紀錄未取得'
-   :(studentAnswers.join('、')||'未作答');
-
-  if(studentAnswers!==null){
-   const exact=studentAnswers.length===
-    correctAnswers.length &&
-    studentAnswers.every(x=>
-     correctAnswers.includes(x)
-    );
-
-   value.className=exact
-    ?'answerRight':'answerWrong';
-  }else{
-   value.className='answerMissing';
-  }
-
-  answer.append(label,value);
-  info.appendChild(answer);
-
-  const points=document.createElement('div');
-  points.textContent=
-   '本題得分：'+
-   Number(person.scores?.[id-1]||0)+
-   ' / 2 分';
-  info.appendChild(points);
-
-  detail.appendChild(info);
-
-  if(studentAnswers===null){
-   const warn=document.createElement('p');
-   warn.className='qdWarning';
-   warn.textContent=
-    '目前能讀到本題得分，但沒有取得這份最新答卷的原始選項，故不標示學生誤選內容。';
-   detail.appendChild(warn);
-  }
-
- }else{
-  const note=document.createElement('p');
-  note.className='chartNote';
-  note.textContent=
-   '目前為整體／班級統計。切換至「個人」後可查看該學生的作答選項。';
-  detail.appendChild(note);
- }
-
- // 五個選項及顏色
- q.options.forEach((text,index)=>{
-  const letter=LETTERS[index];
-
-  const isCorrect=
-   correctAnswers.includes(letter);
-
-  const isChosen=
-   studentAnswers!==null &&
-   studentAnswers.includes(letter);
-
-  const option=document.createElement('div');
-  option.className='qdOption';
-
-  // 正確選項綠色
-  if(isCorrect){
-   option.classList.add('isCorrect');
-  }
-
-  // 學生選了錯誤選項：紅色
-  if(isChosen&&!isCorrect){
-   option.classList.add('isWrong');
-  }
-
-  const content=document.createElement('div');
-  content.textContent='('+letter+') '+text;
-  option.appendChild(content);
-
-  if(isChosen||isCorrect){
-   const tag=document.createElement('span');
-   tag.className='qdTag';
-
-   if(isChosen&&!isCorrect){
-    tag.classList.add('red');
-    tag.textContent='學生誤選';
-   }else if(isChosen&&isCorrect){
-    tag.classList.add('green');
-    tag.textContent='學生選對';
-   }else if(isCorrect){
-    tag.classList.add('green');
-    tag.textContent='正確選項';
-   }
-
-   option.appendChild(tag);
-  }
-
-  detail.appendChild(option);
- });
-
- const correct=document.createElement('p');
- correct.className='answerRight';
- correct.textContent=
-  '正確答案：'+correctAnswers.join('、');
-
- const explain=document.createElement('div');
- explain.className='qdExplain';
- explain.textContent='解析：'+q.explain;
-
- detail.append(correct,explain);
-
- // 題目直接放在目前長條圖下方
- row.appendChild(detail);
-}
-
-function drawAccuracy(){
- if(!teacherData)return;
-
- expandedQuestion=null;
-
- const scope=$('accuracyScope').value;
-
- $('accuracyClassWrap').classList.toggle(
-  'hidden',scope==='all'
- );
- $('accuracyStudentWrap').classList.toggle(
-  'hidden',scope!=='student'
- );
-
- const people=selectedPeople();
-
- $('accuracyChart').replaceChildren();
-
- $('accuracySummary').textContent=
-  scope==='student'
-   ?'個人最新作答，共 '+people.length+' 份'
-   :'統計學生人數：'+people.length+' 人';
-
- if(!people.length){
-  $('accuracyChart').textContent=
-   '此範圍目前沒有作答紀錄。';
-  return;
- }
-
- QUESTIONS.forEach((q,index)=>{
-  const correct=people.filter(p=>
-   Array.isArray(p.scores) &&
-   Number(p.scores[index])===2
-  ).length;
-
-  const rate=correct/people.length*100;
-
-  const row=document.createElement('div');
-  row.className='chartRow';
-
-  const label=document.createElement('div');
-  label.className='chartLabel';
-
-  const button=document.createElement('button');
-  button.className='qButton';
-  button.textContent='第 '+q.id+' 題';
-
-  button.onclick=()=>
-   showQuestionDetail(q.id,row,button);
-
-  const ability=document.createElement('small');
-  ability.className='ability';
-  ability.textContent=ABILITIES[index];
-
-  label.append(button,ability);
-
-  const track=document.createElement('div');
-  track.className='chartTrack';
-
-  const fill=document.createElement('div');
-  fill.className='chartFill';
-  fill.style.width=rate+'%';
-  track.appendChild(fill);
-
-  const value=document.createElement('div');
-  value.className='chartValue';
-
-  value.textContent=scope==='student'
-   ?(correct?'答對':'未全對')
-   :rate.toFixed(0)+'%';
-
-  row.append(label,track,value);
-  $('accuracyChart').appendChild(row);
- });
-}
-
-// 點題目外面收合
-document.addEventListener('click',e=>{
- if(expandedQuestion===null)return;
-
- if(e.target.closest('.questionDetail')||
-    e.target.closest('.qButton')){
-  return;
- }
- hideExpandedQuestion();
-});
-
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')hideExpandedQuestion();
-});
-
-$('accuracyScope').onchange=drawAccuracy;
-$('accuracyClass').onchange=fillAccuracyStudents;
-$('accuracyStudent').onchange=drawAccuracy;
-
-// ==================================================
-// 教師各題統計
-// ==================================================
-
-function renderQuestionTable(){
- const f=teacherFilters();
-
- const rows=teacherData.questions.filter(q=>
-  !f.qid||String(q.id)===f.qid
- );
-
- let html='<table><thead><tr>'+
-  '<th>題號</th><th>題目</th><th>概念</th>'+
-  '<th>交卷</th><th>未全對</th>'+
-  '<th>部分得分</th><th>未全對率</th>'+
-  '</tr></thead><tbody>';
-
- rows.forEach(q=>{
-  html+='<tr>'+
-   '<td>'+q.id+'</td>'+
-   '<td>'+escapeHTML(q.title)+'</td>'+
-   '<td>'+escapeHTML(q.skill)+'</td>'+
-   '<td>'+q.attempts+'</td>'+
-   '<td>'+q.wrong+'</td>'+
-   '<td>'+q.partial+'</td>'+
-   '<td>'+Math.round(q.wrongRate*100)+'%</td>'+
-   '</tr>';
- });
-
- $('questionTable').innerHTML=
-  html+'</tbody></table>';
-}
-
-function renderStudentTable(){
- const f=teacherFilters();
-
- const rows=teacherData.attempts.filter(s=>
-  (!f.cls||s.className===f.cls)&&
-  (!f.search||[s.name,s.seat].some(x=>
-   String(x).toLowerCase().includes(f.search)
-  ))&&
-  (!f.qid||String(s.wrongIds||'')
-   .split(',').includes(f.qid))
- );
-
- let html='<table><thead><tr>'+
-  '<th>時間</th><th>班級</th><th>座號</th>'+
-  '<th>姓名</th><th>總分</th>'+
-  '<th>完全正確</th><th>部分給分</th>'+
-  '<th>錯題號</th></tr></thead><tbody>';
-
- rows.forEach(s=>{
-  html+='<tr>'+
-   '<td>'+escapeHTML(s.time)+'</td>'+
-   '<td>'+escapeHTML(s.className)+'</td>'+
-   '<td>'+escapeHTML(s.seat)+'</td>'+
-   '<td>'+escapeHTML(s.name)+'</td>'+
-   '<td>'+s.score+'/30</td>'+
-   '<td>'+s.full+'</td>'+
-   '<td>'+s.partial+'</td>'+
-   '<td>'+escapeHTML(s.wrongIds||'無')+
-   '</td></tr>';
- });
-
- $('studentTable').innerHTML=
-  html+'</tbody></table>';
-}
-
-// ==================================================
-// 教師錯題明細：錯選紅色，正解綠色
-// ==================================================
-
-function renderWrongList(){
- const f=teacherFilters();
-
- const rows=teacherData.wrong.filter(w=>
-  matchWrong(w,f)
- );
-
- $('wrongCount').textContent=
-  '符合條件的錯題：'+rows.length+' 筆';
-
- $('wrongList').replaceChildren();
-
- rows.forEach(w=>{
-  const detail=document.createElement('details');
-  detail.className='detail';
-
-  const summary=document.createElement('summary');
-  summary.textContent=
-   w.className+' 班 '+w.seat+
-   ' 號 '+w.name+
-   '｜第 '+w.questionId+' 題 '+w.title+
-   '｜'+w.points+'/2 分';
-
-  const info=document.createElement('p');
-  info.textContent=
-   '學生作答：'+(w.selected||'未作答')+
-   '｜正解：'+w.correct+
-   '｜'+w.kind;
-
-  const stem=document.createElement('p');
-  stem.textContent=w.stem;
-
-  detail.append(summary,info,stem);
-
-  const chosen=String(w.selected||'')
-   .toUpperCase().split('');
-  const correct=String(w.correct||'')
-   .toUpperCase().split('');
-
-  (w.options||[]).forEach((text,i)=>{
-   const letter=LETTERS[i];
-
-   const option=document.createElement('div');
-   option.className='qdOption';
-
-   if(correct.includes(letter)){
-    option.classList.add('isCorrect');
-   }else if(chosen.includes(letter)){
-    option.classList.add('isWrong');
-   }
-
-   option.textContent='('+letter+') '+text;
-
-   if(chosen.includes(letter)){
-    const tag=document.createElement('span');
-    tag.className='qdTag';
-
-    if(correct.includes(letter)){
-     tag.classList.add('green');
-     tag.textContent='學生選對';
-    }else{
-     tag.classList.add('red');
-     tag.textContent='學生誤選';
+  <!-- 隨堂測驗 Modal -->
+  <div id="quizModal" class="quiz-modal">
+    <div class="quiz-card-container">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-tag">展氏新解</span>
+          <h2 style="font-size:1.15rem; font-weight:900;">四大電池、鋰離子與燃料電池即時檢測</h2>
+        </div>
+        <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">5</span> 題</span>
+        <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
+        <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
+      </div>
+
+      <div id="quizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initPageViews() {
+      const STORAGE_KEY = 'zhan_practical_li_fuel_battery_views_v1';
+      const el = document.getElementById('pageViews');
+      if (!el) return;
+      let count = 1;
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        count = Number.isFinite(prev) && prev >= 1 ? prev + 1 : 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
+      } catch (err) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    })();
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        level: "基礎觀念：四大電池電壓與分類對照",
+        question: "關於乾電池、鉛蓄電池、鋰離子電池與燃料電池的比較敘述，下列何者「錯誤」？",
+        options: [
+          "A. 碳鋅與鹼性乾電池電壓皆約 1.5 V，屬於不可充電的一次電池",
+          "B. 鉛蓄電池單槽電壓 2.0 V，汽車通常將 6 槽串聯成 12 V 使用",
+          "C. 鋰離子電池與日常鈕扣型一次鋰電池相同，負極都是純金屬鋰片",
+          "D. 鋰離子電池額定電壓約 3.6 V，屬於可重複充放電的二次電池",
+          "E. 燃料電池需持續補充燃料與氧氣，概念上類似內燃機而非封閉儲電電池"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• <b>鋰離子電池 ≠ 鋰電池</b>！鋰離子電池屬於二次電池，其負極是「<b>嵌 Li⁺ 的石墨（LiₓC₆）</b>」、正極是「<b>嵌 Li⁺ 的氧化鈷（Li₍₁₋ₓ₎CoO₂）</b>」，正常操作下沒有純金屬鋰片；鈕扣型一次鋰電池才使用純金屬 Li。<br>• 故錯誤敘述為 C。"
+      },
+      {
+        id: 2,
+        level: "高頻考點：鋰離子電池電解質與離子流向",
+        question: "下列關於鋰離子電池（使用 LiClO₄ 非水電解質）在「放電」時的敘述，何者「正確」？",
+        options: [
+          "A. 電解質必須改用 LiClO₄ 水溶液，才能讓導電度最大化",
+          "B. 放電時負極（LiₓC₆）釋出 Li⁺ 與 e⁻，其中 Li⁺ 穿過隔離膜移向正極",
+          "C. 放電時外電路的電子由正極氧化鈷（Li₍₁₋ₓ₎CoO₂）流向負極石墨（LiₓC₆）",
+          "D. 正極氧化鈷在放電時發生氧化反應，釋放電子進入外電路",
+          "E. 充電時，Li⁺ 會繼續由負極石墨移向正極氧化鈷"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>A 錯</b>：必用<b>非水電解質</b>（有機溶劑），因嵌鋰材料遇水會反應產 H₂ 且水在 3.6 V 下會被電解。<br>• <b>B 正確</b>：放電時負極 <code>LiₓC₆ → xLi⁺＋xe⁻＋C₆</code>，Li⁺ 經非水電解質穿過隔離膜移向正極 <code>Li₍₁₋ₓ₎CoO₂</code>，電子則經外電路流向正極。<br>• <b>C、D 錯</b>：電子由負極流向正極，正極發生<b>還原反應</b>。<br>• <b>E 錯</b>：充電方向相反，Li⁺ 由正極退回負極石墨層間。故選 B。"
+      },
+      {
+        id: 3,
+        level: "氫氧燃料電池：標準電位與實際輸出電壓",
+        question: "在酸性（質子交換膜 PEM）氫氧燃料電池運作時，下列敘述何者「錯誤」？",
+        options: [
+          "A. 負極通入氫氣（H₂）並發生氧化反應：H₂ → 2H⁺ ＋ 2e⁻（E° ＝ 0 V）",
+          "B. 反應產生的質子（H⁺）穿過質子交換膜由負極移向正極",
+          "C. 正極通入氧氣（O₂）發生還原反應生成水：2H⁺ ＋ 2e⁻ ＋ ½O₂ → H₂O（E° ＝ 1.23 V）",
+          "D. 電池總反應為 H₂ ＋ ½O₂ → H₂O，由於標準電動勢為 1.23 V，因此實際運作電壓恆高於 1.23 V",
+          "E. 氫氧燃料電池直接將化學能轉為電能，能源轉換效率一般高於傳統燃燒熱機"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 氫氧燃料電池的理論標準電動勢 <b>E° ＝ 1.23 V</b>，但接上負載實際操作時，受到<b>活化極化（ORR 動力學慢）、歐姆電阻壓降、濃差極化</b>等因素損耗，單組實際輸出電壓通常<b>小於 1 V</b>（約 0.6～0.8 V），絕不可能恆高於 1.23 V。<br>• 故錯誤敘述為 D。"
+      },
+      {
+        id: 4,
+        level: "甲醇燃料電池計量：半反應與總反應",
+        question: "已知直接甲醇燃料電池（DMFC）以質子交換膜運作，負極反應為 CH₃OH ＋ H₂O → CO₂ ＋ 6H⁺ ＋ 6e⁻，正極反應為 2H⁺ ＋ 2e⁻ ＋ ½O₂ → H₂O。當電池消耗 0.5 莫耳甲醇時，下列敘述何者「正確」？",
+        options: [
+          "A. 外電路共轉移 1.0 莫耳電子",
+          "B. 正極共消耗 0.5 莫耳氧氣（O₂）",
+          "C. 反應共淨生成 1.0 莫耳水（H₂O）與 0.5 莫耳二氧化碳（CO₂）",
+          "D. 氫離子（H⁺）會透過質子交換膜由正極移向負極",
+          "E. 甲醇在正極發生還原反應，轉變為二氧化碳"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• 先將正極放大 3 倍與負極相加：<code>CH₃OH＋H₂O＋3/2 O₂ → CO₂＋3H₂O</code>，消去兩側 1 個 H₂O 得淨總反應：<b><code>CH₃OH ＋ 3/2 O₂ → CO₂ ＋ 2H₂O</code></b>（轉移 <b>6 mol e⁻</b>）。<br>• 當消耗 <b>0.5 mol CH₃OH</b> 時：轉移 <code>0.5×6 ＝ 3.0 mol e⁻</code>（A 錯）、消耗 <code>0.5×1.5 ＝ 0.75 mol O₂</code>（B 錯）、淨生成 <code>0.5×2 ＝ 1.0 mol H₂O</code> 與 <code>0.5 mol CO₂</code>（<b>C 正確</b>）。<br>• D 錯：H⁺ 應由負極移向正極；E 錯：甲醇在<b>負極氧化</b>。故選 C。"
+      },
+      {
+        id: 5,
+        level: "觀念進階：共價鍵電負度求碳氧化數",
+        question: "利用共價鍵電負度分配法（每條共價鍵：電負度大者記 −1、小者記 ＋1；電負度 O＞C＞H），下列化合物中「碳（C）的氧化數」何者「正確」？",
+        options: [
+          "A. 甲醇（CH₃OH）中的碳氧化數為 ＋2",
+          "B. 甲醇（CH₃OH）氧化為二氧化碳（CO₂）時，碳的氧化數由 −2 升高為 ＋4",
+          "C. 甲醛（HCHO）中的碳氧化數為 −2",
+          "D. 甲酸（HCOOH）中的碳氧化數為 ＋4",
+          "E. 二氧化碳（CO₂）中的碳氧化數為 −4"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>CH₃OH</b>：3 條 C–H（C 較大，得 −3）＋ 1 條 C–O（O 較大，C 得 ＋1）⇒ C ＝ <b>−2</b>。<br>• <b>CO₂</b>：2 條 C＝O（O 較大，C 各得 ＋2）⇒ C ＝ <b>＋4</b>。<br>• 故氧化數變化為 <b>−2 → ＋4（失去 6e⁻，氧化）</b>，B 正確！其餘：HCHO 為 0、HCOOH 為 ＋2。故選 B。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
     }
 
-    option.appendChild(
-     document.createElement('br'),
-     tag
-    );
-   }
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
 
-   detail.appendChild(option);
-  });
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
 
-  const explain=document.createElement('div');
-  explain.className='explain';
-  explain.textContent='解析：'+w.explain;
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
 
-  detail.appendChild(explain);
-  $('wrongList').appendChild(detail);
- });
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
 
- if(!rows.length){
-  $('wrongList').textContent=
-   '目前沒有符合條件的錯題。';
- }
-}
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
 
-function renderTeacher(){
- if(!teacherData)return;
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
 
- renderMetrics();
- renderQuestionTable();
- renderStudentTable();
- renderWrongList();
-}
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
 
-function openTab(name){
- $('questionSection').classList.toggle(
-  'hidden',name!=='question'
- );
- $('studentSection').classList.toggle(
-  'hidden',name!=='student'
- );
- $('wrongSection').classList.toggle(
-  'hidden',name!=='wrong'
- );
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
 
- $('tabQuestions').classList.toggle(
-  'active',name==='question'
- );
- $('tabStudents').classList.toggle(
-  'active',name==='student'
- );
- $('tabWrong').classList.toggle(
-  'active',name==='wrong'
- );
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
 
- renderTeacher();
-}
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
 
-function exportTeacherCSV(){
- const rows=[[
-  '班級','座號','姓名','題號','題目',
-  '概念','學生答案','正解','得分','錯誤類型'
- ]];
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
 
- teacherData.wrong.filter(w=>
-  matchWrong(w,teacherFilters())
- ).forEach(w=>rows.push([
-  w.className,w.seat,w.name,
-  w.questionId,w.title,w.skill,
-  w.selected,w.correct,w.points,w.kind
- ]));
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
 
- downloadCSV(rows,'教師錯題分析.csv');
-}
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
 
-async function refreshTeacher(){
- if(!teacherToken){
-  showLogin('教師登入已過期。');
-  return;
- }
-
- $('teacherStatus').textContent=
-  '正在讀取最新成績……';
- $('teacherStatus').classList.remove('hidden');
-
- try{
-  const r=await apiGet('teacherData',{
-   token:teacherToken
-  },3);
-
-  if(!r.ok){
-   throw new Error(
-    r.error||'教師資料讀取失敗'
-   );
-  }
-
-  teacherData=r.report;
-  fillFilters();
-  renderTeacher();
-
-  $('teacherStatus').classList.add('hidden');
-  $('teacherContent').classList.remove('hidden');
-
- }catch(e){
-  $('teacherStatus').textContent=
-   '讀取失敗：'+e.message;
-
-  if(/登入|憑證|過期|授權/.test(e.message)){
-   teacherToken='';
-   teacherData=null;
-   showLogin('請重新輸入教師密碼。');
-  }
- }
-}
-
-// ==================================================
-// 所有按鈕
-// ==================================================
-
-$('studentRole').onclick=()=>{
- if(!studentReady){
-  restoreLocal();
-  studentReady=true;
-
-  if(state.submitted){
-   ['className','seat','studentName']
-    .forEach(id=>$(id).disabled=true);
-
-   renderNav();
-   renderResults(
-    state.confirmed
-     ?'這份答卷已確認儲存。'
-     :'這份答卷尚未確認上傳。',
-    state.confirmed
-   );
-  }else{
-   renderQuestion();
-  }
- }
-
- showMode('student');
-};
-
-$('teacherRole').onclick=()=>{
- if(teacherToken){
-  showMode('teacher');
-  refreshTeacher();
- }else{
-  showLogin();
- }
-};
-
-$('back').onclick=()=>{
- if(teacherToken){
-  logoutTeacher();
- }else{
-  showMode('roles');
- }
-};
-
-$('loginBtn').onclick=loginTeacher;
-$('teacherPassword').addEventListener(
- 'keydown',e=>{
-  if(e.key==='Enter')loginTeacher();
- }
-);
-
-$('logout').onclick=logoutTeacher;
-
-$('refresh').onclick=refreshTeacher;
-$('exportTeacher').onclick=exportTeacherCSV;
-
-$('tabQuestions').onclick=()=>openTab('question');
-$('tabStudents').onclick=()=>openTab('student');
-$('tabWrong').onclick=()=>openTab('wrong');
-
-['classFilter','questionFilter','scoreFilter']
- .forEach(id=>{
-  $(id).onchange=renderTeacher;
- });
-
-$('studentSearch').oninput=renderTeacher;
-
-// 啟動首頁
-showMode('roles');
-
-</script>
+    renderQuiz();
+  </script>
 </body>
 </html>
